@@ -1,12 +1,12 @@
 const $ = (id) => document.getElementById(id);
-let questions = [], index = 0, score = 0;
+const questions = QUESTIONS;
+let index = 0, score = 0;
 
 function show(screen) {
   for (const id of ["start-screen", "quiz-screen", "result-screen"]) $(id).hidden = id !== screen;
 }
 
-async function start() {
-  if (!questions.length) questions = await (await fetch("questions.json")).json();
+function start() {
   index = 0; score = 0;
   show("quiz-screen");
   render();

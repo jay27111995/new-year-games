@@ -1,4 +1,4 @@
-[
+const QUESTIONS = [
   {
     "question": "Which city is famous for its New Year's Eve ball drop?",
     "options": ["London", "New York", "Sydney", "Paris"],
@@ -15,3 +15,4 @@
     "answer": 2
   }
 ]
+;

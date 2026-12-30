@@ -2,9 +2,8 @@
 
 Simple quiz site. No dependencies.
 
-## Run locally
-    python3 -m http.server 8000
-Open http://localhost:8000
+## Run
+Open `index.html` in a browser. No server needed.
 
 ## Add questions
-Edit `questions.json`. `answer` is the 0-based index into `options`.
+Edit `questions.js`. `answer` is the 0-based index into `options`.
