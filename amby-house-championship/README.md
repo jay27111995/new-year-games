@@ -107,3 +107,10 @@ Guests are listed in `data/people.json`:
 5. **Crown winner** pops the highest score with “You’re FAAHC’ing Amazing!”
 
 Team seating saves in this browser. A new board keeps the same seating and clears scores. **New championship** puts everyone back in Unassigned.
+
+## Tests
+From the repo root (`new-year-games`), after `npm install`:
+```bash
+npm run test:amby   # needs Node 14 or newer
+```
+These load the real page in jsdom and cover setup, clue scoring, wager tiles, host controls, save and resume, and the final screen.
