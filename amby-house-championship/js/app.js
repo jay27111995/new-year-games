@@ -279,10 +279,9 @@
     const fallback = [
       { id: "red", name: "Red", color: TEAM_COLORS[0] },
       { id: "yellow", name: "Yellow", color: TEAM_COLORS[1] },
-      { id: "orange", name: "Orange", color: TEAM_COLORS[2] },
     ];
     const listed = Array.isArray(data.teams) ? data.teams.filter((team) => team?.id && team?.name) : [];
-    state.rosterTeams = (listed.length ? listed : fallback).slice(0, 3).map((team, index) => ({
+    state.rosterTeams = (listed.length ? listed : fallback).slice(0, 2).map((team, index) => ({
       id: String(team.id),
       name: String(team.name).trim(),
       color: team.color || TEAM_COLORS[index],
@@ -624,7 +623,7 @@
       els.draftBoard.append(column);
     }
 
-    const ready = state.teams.length === 3 && state.teams.every((team) => (team.contestants || []).length > 0);
+    const ready = state.teams.length === 2 && state.teams.every((team) => (team.contestants || []).length > 0);
     els.btnStart.disabled = !ready;
     const inProgress =
       ready &&

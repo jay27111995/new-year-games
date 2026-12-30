@@ -25,7 +25,7 @@ On a TV: open the page, click **Fullscreen**, hide the browser chrome, and sit a
 
 1. Edit `data/game.json` with six categories and five clues each.
 2. Edit `data/people.json`: put the real guest names.
-3. Refresh the page. Drag guests onto Red, Yellow, and Orange — or click a name, then a team. Rename the teams if you want.
+3. Refresh the page. Drag guests onto Red and Yellow — or click a name, then a team. Rename the teams if you want.
 4. Click **Begin Championship**. If a match is already saved in this browser, choose **Resume Championship** or **New board (keep teams)**.
 
 Used tiles, team names, and scores are stored in `localStorage` for this browser only. Clue text is always read from JSON, so you can rewrite questions between matches without losing a mid-game save — unless you click **New championship**.
@@ -101,7 +101,7 @@ Guests are listed in `data/people.json`:
 ```
 
 1. Put all guest names in that file, then refresh.
-2. On the title screen, seat people onto the three teams.
+2. On the title screen, seat people onto the two teams.
 3. Play the board as usual.
 4. When the night is over, click **End game** to see the final scores for each team.
 5. **Crown winner** pops the highest score with “You’re FAAHC’ing Amazing!”

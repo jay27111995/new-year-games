@@ -199,7 +199,7 @@ body {
 
 .draft-board {
   display: grid;
-  grid-template-columns: 1.05fr repeat(3, 1fr);
+  grid-template-columns: 1.05fr repeat(2, 1fr);
   gap: 0.7rem;
   text-align: left;
 }
