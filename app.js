@@ -52,8 +52,18 @@ function showTopics() {
   show("topics-screen");
 }
 
+function shuffled(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function startTopic(t) {
-  topic = t;
+  // Work on a copy so shuffling never changes the source data.
+  topic = Object.assign({}, t, {questions: t.shuffle ? shuffled(t.questions) : t.questions});
   index = 0;
   breakdown[t.id] = names.map(() => 0);
   show("quiz-screen");

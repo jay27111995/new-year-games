@@ -136,12 +136,55 @@ test("blank names default to Team N, custom names are used", async () => {
 });
 
 // ---- topics ----
-test("topic menu lists the Stockholm topic", async () => {
+test("topic menu lists the Stockholm and songs topics", async () => {
   const app = await load();
   app.begin();
   const labels = app.topicButtons().map((b) => b.textContent);
-  assert.strictEqual(labels.length, 1);
+  assert.strictEqual(labels.length, 2);
   assert(labels[0].includes("Stockholm"));
+  assert(labels[1].includes("Tamil & Hindi"));
+});
+
+const SHUFFLED = `const TOPICS = [{id: "s", title: "Shuf", shuffle: true, questions: [
+  {question: "Q1", options: ["x", "y"], answer: 0},
+  {question: "Q2", options: ["x", "y"], answer: 0},
+  {question: "Q3", options: ["x", "y"], answer: 0},
+  {question: "Q4", options: ["x", "y"], answer: 0}
+]}];`;
+
+// Collect the order in which a topic's questions are asked.
+function askedOrder(app) {
+  app.click(app.topicButtons()[0]);
+  const asked = [];
+  while (!app.$("quiz-screen").hidden) {
+    asked.push(app.text("question"));
+    app.click("reveal-btn");
+    app.click("next-btn");
+  }
+  return asked;
+}
+
+test("shuffle topics ask every question exactly once, in a different order than the source", async () => {
+  const app = await load(SHUFFLED);
+  app.doc.defaultView.Math.random = () => 0; // deterministic: Fisher-Yates rotates the list
+  app.begin();
+  const asked = askedOrder(app);
+  assert.deepStrictEqual(asked.slice().sort(), ["Q1", "Q2", "Q3", "Q4"]);
+  assert.notDeepStrictEqual(asked, ["Q1", "Q2", "Q3", "Q4"]);
+});
+
+test("shuffle topics with real randomness still ask every question once", async () => {
+  for (let run = 0; run < 5; run++) {
+    const app = await load(SHUFFLED);
+    app.begin();
+    assert.deepStrictEqual(askedOrder(app).sort(), ["Q1", "Q2", "Q3", "Q4"]);
+  }
+});
+
+test("topics without shuffle keep their written order", async () => {
+  const app = await load(TWO_TOPICS);
+  app.begin();
+  assert.deepStrictEqual(askedOrder(app), ["A1", "A2"]);
 });
 
 // ---- quiz ----
@@ -270,6 +313,18 @@ test("the real Stockholm topic can be played end to end", async () => {
   app.click("finish-btn");
   assert.strictEqual(app.text("winner"), "Team 1 wins!");
   assert(app.$("ranking").children[0].textContent.startsWith("Team 1: 10"));
+});
+
+test("the songs topic mixes Tamil and Hindi and can be played end to end", async () => {
+  const topics = new Function(fs.readFileSync(path.join(ROOT, "questions.js"), "utf8") + "; return TOPICS;")();
+  const songs = topics.find((x) => x.id === "songs");
+  assert(songs.shuffle);
+  const app = await load();
+  app.begin(2);
+  app.click(app.topicButtons()[1]);
+  assert.strictEqual(app.playTopic(() => [1]), songs.questions.length);
+  app.click("finish-btn");
+  assert.strictEqual(app.text("winner"), "Team 2 wins!");
 });
 
 (async () => {
