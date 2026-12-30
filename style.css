@@ -4,15 +4,26 @@ body {
   font-family: system-ui, sans-serif; color: #eee;
   background: linear-gradient(135deg, #1b1b3a, #3a1b4f);
 }
-.card { width: min(560px, 92vw); padding: 2rem; border-radius: 16px; background: #0006; text-align: center; }
+.card { width: min(640px, 92vw); padding: 2rem; border-radius: 16px; background: #0006; text-align: center; }
 .status { display: flex; justify-content: space-between; opacity: .8; margin-bottom: 1rem; }
 button {
   font: inherit; padding: .7rem 1.2rem; border: 0; border-radius: 8px;
   background: #f5b700; color: #222; cursor: pointer;
 }
 button:hover { filter: brightness(1.1); }
+input {
+  font: inherit; padding: .6rem; border-radius: 8px; border: 0; width: 100%;
+  margin-bottom: .5rem; background: #ffffff1f; color: #eee;
+}
+.stepper { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin: 1rem 0; font-size: 1.5rem; }
+#team-names { margin-bottom: 1rem; }
+#scoreboard { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 1.2rem; }
+.team { padding: .4rem .8rem; border-radius: 999px; background: #ffffff1f; }
 #options { display: grid; gap: .6rem; margin: 1rem 0; }
-#options button { background: #ffffff1f; color: #eee; text-align: left; }
-#options button.correct { background: #2e9e4f; }
-#options button.wrong { background: #c0392b; }
-#options button:disabled { cursor: default; }
+.option { padding: .7rem 1.2rem; border-radius: 8px; background: #ffffff1f; text-align: left; }
+.option.correct { background: #2e9e4f; }
+#award-buttons { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 1rem; }
+#award-buttons button { background: #ffffff1f; color: #eee; }
+#award-buttons button.on { background: #2e9e4f; }
+#ranking { text-align: left; display: inline-block; font-size: 1.2rem; margin-bottom: 1.5rem; }
+#winner { font-size: 1.4rem; }

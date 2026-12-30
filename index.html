@@ -14,19 +14,37 @@
       <button id="start-btn">Start</button>
     </section>
 
+    <section id="setup-screen" hidden>
+      <h2>Teams / players</h2>
+      <div class="stepper">
+        <button id="team-minus" aria-label="Fewer teams">−</button>
+        <span id="team-count"></span>
+        <button id="team-plus" aria-label="More teams">+</button>
+      </div>
+      <div id="team-names"></div>
+      <button id="begin-btn">Begin quiz</button>
+    </section>
+
     <section id="quiz-screen" hidden>
+      <div id="scoreboard"></div>
       <div class="status">
         <span id="progress"></span>
-        <span id="score"></span>
+        <span id="points"></span>
       </div>
       <h2 id="question"></h2>
       <div id="options"></div>
+      <button id="reveal-btn">Reveal answer</button>
+      <div id="award" hidden>
+        <p>Who got it right?</p>
+        <div id="award-buttons"></div>
+      </div>
       <button id="next-btn" hidden>Next</button>
     </section>
 
     <section id="result-screen" hidden>
-      <h1>Done!</h1>
-      <p id="final-score"></p>
+      <h1>🏆 Final results</h1>
+      <p id="winner"></p>
+      <ol id="ranking"></ol>
       <button id="restart-btn">Play again</button>
     </section>
   </main>
