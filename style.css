@@ -17,7 +17,7 @@ input {
 }
 .stepper { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin: 1rem 0; font-size: 1.5rem; }
 #team-names { margin-bottom: 1rem; }
-#scoreboard { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 1.2rem; }
+#scoreboard, #topics-scoreboard { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 1.2rem; }
 .team { padding: .4rem .8rem; border-radius: 999px; background: #ffffff1f; }
 #options { display: grid; gap: .6rem; margin: 1rem 0; }
 .option { padding: .7rem 1.2rem; border-radius: 8px; background: #ffffff1f; text-align: left; }
@@ -27,3 +27,5 @@ input {
 #award-buttons button.on { background: #2e9e4f; }
 #ranking { text-align: left; display: inline-block; font-size: 1.2rem; margin-bottom: 1.5rem; }
 #winner { font-size: 1.4rem; }
+#topic-list { display: grid; gap: .6rem; margin: 1rem 0 1.5rem; }
+#topic-list button:disabled { opacity: .5; cursor: default; }

@@ -1,9 +1,9 @@
 const $ = (id) => document.getElementById(id);
 const MIN_TEAMS = 1, MAX_TEAMS = 10;
-const questions = QUESTIONS;
 let teamCount = 2, names = [], scores = [], awarded = [], index = 0;
+let topic = null, done = new Set(), breakdown = {};
 
-const SCREENS = ["start-screen", "setup-screen", "quiz-screen", "result-screen"];
+const SCREENS = ["start-screen", "setup-screen", "topics-screen", "quiz-screen", "result-screen"];
 function show(screen) {
   for (const id of SCREENS) $(id).hidden = id !== screen;
 }
@@ -34,13 +34,34 @@ function setTeams(n) {
 function beginQuiz() {
   names = Array.from({length: teamCount}, (_, i) => (names[i] || "").trim() || `Team ${i + 1}`);
   scores = names.map(() => 0);
+  done = new Set();
+  breakdown = {};
+  showTopics();
+}
+
+function showTopics() {
+  renderScoreboard("topics-scoreboard");
+  $("topic-list").replaceChildren(...TOPICS.map((t) => {
+    const b = document.createElement("button");
+    const finished = done.has(t.id);
+    b.textContent = `${finished ? "✓ " : ""}${t.title} (${t.questions.length} questions)`;
+    b.disabled = finished;
+    b.onclick = () => startTopic(t);
+    return b;
+  }));
+  show("topics-screen");
+}
+
+function startTopic(t) {
+  topic = t;
   index = 0;
+  breakdown[t.id] = names.map(() => 0);
   show("quiz-screen");
   renderQuestion();
 }
 
-function renderScoreboard() {
-  $("scoreboard").replaceChildren(...names.map((name, i) => {
+function renderScoreboard(target = "scoreboard") {
+  $(target).replaceChildren(...names.map((name, i) => {
     const d = document.createElement("div");
     d.className = "team";
     d.textContent = `${name}: ${scores[i]}`;
@@ -49,10 +70,10 @@ function renderScoreboard() {
 }
 
 function renderQuestion() {
-  const q = questions[index];
+  const q = topic.questions[index];
   awarded = names.map(() => false);
   renderScoreboard();
-  $("progress").textContent = `Question ${index + 1} / ${questions.length}`;
+  $("progress").textContent = `Question ${index + 1} / ${topic.questions.length}`;
   $("points").textContent = `${pointsFor(q)} pt${pointsFor(q) === 1 ? "" : "s"}`;
   $("question").textContent = q.question;
   $("options").replaceChildren(...q.options.map((text) => {
@@ -67,7 +88,7 @@ function renderQuestion() {
 }
 
 function reveal() {
-  const q = questions[index];
+  const q = topic.questions[index];
   [...$("options").children].forEach((el, i) => el.classList.toggle("correct", i === q.answer));
   $("reveal-btn").hidden = true;
   $("award-buttons").replaceChildren(...names.map((name, i) => {
@@ -77,32 +98,38 @@ function reveal() {
     return b;
   }));
   $("award").hidden = false;
-  $("next-btn").textContent = index + 1 < questions.length ? "Next" : "Finish";
+  $("next-btn").textContent = index + 1 < topic.questions.length ? "Next" : "Finish topic";
   $("next-btn").hidden = false;
 }
 
 function toggleAward(team, button) {
-  const pts = pointsFor(questions[index]);
+  const pts = pointsFor(topic.questions[index]);
   awarded[team] = !awarded[team];
-  scores[team] += awarded[team] ? pts : -pts;
+  const delta = awarded[team] ? pts : -pts;
+  scores[team] += delta;
+  breakdown[topic.id][team] += delta;
   button.classList.toggle("on", awarded[team]);
   renderScoreboard();
 }
 
 function next() {
-  if (++index < questions.length) renderQuestion();
-  else showResults();
+  if (++index < topic.questions.length) renderQuestion();
+  else {
+    done.add(topic.id);
+    showTopics();
+  }
 }
 
 // ---- results ----
 function showResults() {
-  const ranked = names.map((name, i) => ({name, score: scores[i]})).sort((a, b) => b.score - a.score);
+  const ranked = names.map((name, i) => ({name, score: scores[i], i})).sort((a, b) => b.score - a.score);
   let rank = 0;
   const items = ranked.map((t, i) => {
     if (i === 0 || t.score !== ranked[i - 1].score) rank = i + 1;
     const li = document.createElement("li");
     li.value = rank;
-    li.textContent = `${t.name}: ${t.score}`;
+    const parts = TOPICS.filter((tp) => breakdown[tp.id]).map((tp) => `${tp.title} ${breakdown[tp.id][t.i]}`);
+    li.textContent = `${t.name}: ${t.score}` + (parts.length ? ` (${parts.join(", ")})` : "");
     return li;
   });
   const winners = ranked.filter((t) => t.score === ranked[0].score).map((t) => t.name);
@@ -118,4 +145,5 @@ $("team-plus").onclick = () => setTeams(teamCount + 1);
 $("begin-btn").onclick = beginQuiz;
 $("reveal-btn").onclick = reveal;
 $("next-btn").onclick = next;
+$("finish-btn").onclick = showResults;
 $("restart-btn").onclick = () => { renderSetup(); show("setup-screen"); };
