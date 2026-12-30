@@ -15,3 +15,11 @@ Open `index.html` in a browser. No server needed.
 ## Add questions
 Edit `questions.js`. Add a new object to `TOPICS` for a new topic. `answer` is the 0-based index into `options`.
 Optional `points` per question (default 1).
+
+## Tests
+```bash
+npm install   # once, installs jsdom
+npm test
+```
+The tests load the real `index.html` in jsdom and click through it (setup, scoring, topics, results),
+and also check that every question in `questions.js` is well formed. Needs Node 10 or newer.
