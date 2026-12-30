@@ -134,5 +134,87 @@ const TOPICS = [
         answer: 3
       }
     ]
+  },
+  {
+    id: "current-affairs",
+    title: "🌍 World events 2021-2026",
+    shuffle: true,
+    questions: [
+      {
+        question: "Which country won the Euro 2020 final, played in July 2021?",
+        options: ["England", "Italy", "Spain", "France"],
+        answer: 1
+      },
+      {
+        question: "Squid Game, the 2021 Netflix hit, is from which country?",
+        options: ["Japan", "China", "Thailand", "South Korea"],
+        answer: 3
+      },
+      {
+        question: "In which month of 2022 did Russia begin its full-scale invasion of Ukraine?",
+        options: ["February", "May", "September", "December"],
+        answer: 0
+      },
+      {
+        question: "Which country won the 2022 FIFA World Cup in Qatar?",
+        options: ["France", "Croatia", "Argentina", "Brazil"],
+        answer: 2
+      },
+      {
+        question: "Which chatbot did OpenAI launch in November 2022?",
+        options: ["Gemini", "ChatGPT", "Copilot", "Siri"],
+        answer: 1
+      },
+      {
+        question: "In August 2023, Chandrayaan-3 made India the first country to land near which part of the Moon?",
+        options: ["North pole", "Far side", "Equator", "South pole region"],
+        answer: 3
+      },
+      {
+        question: "Which country won the 2023 ICC Men's Cricket World Cup, held in India?",
+        options: ["India", "New Zealand", "England", "Australia"],
+        answer: 3
+      },
+      {
+        question: "Which country became NATO's 32nd member in March 2024?",
+        options: ["Finland", "Sweden", "Ukraine", "Austria"],
+        answer: 1
+      },
+      {
+        question: "Which team won the 2024 men's T20 World Cup final in Barbados?",
+        options: ["India", "South Africa", "Australia", "England"],
+        answer: 0
+      },
+      {
+        question: "Which pope was elected in May 2025, the first from the United States?",
+        options: ["Francis II", "Benedict XVII", "Pius XIII", "Leo XIV"],
+        answer: 3
+      },
+      {
+        question: "Which team won its first IPL title in 2025?",
+        options: ["Delhi Capitals", "Royal Challengers Bengaluru", "Punjab Kings", "Lucknow Super Giants"],
+        answer: 1
+      },
+      {
+        question: "Which team won the ICC Champions Trophy in 2025, with the final played in Dubai?",
+        options: ["Pakistan", "New Zealand", "India", "Australia"],
+        answer: 2
+      },
+      {
+        question: "Which team won its first ICC Women's Cricket World Cup in 2025?",
+        options: ["India", "England", "Australia", "South Africa"],
+        answer: 0
+      },
+      {
+        question: "Which Italian cities co-host the 2026 Winter Olympics?",
+        options: ["Turin and Sestriere", "Milan and Cortina d'Ampezzo", "Rome and Naples", "Venice and Verona"],
+        answer: 1
+      },
+      {
+        question: "Which three countries co-host the 2026 FIFA World Cup?",
+        options: ["USA, Canada, Mexico", "USA, Mexico, Brazil", "Canada, Mexico, Argentina", "USA, Canada, Costa Rica"],
+        answer: 0
+      }
+    ]
   }
 ];

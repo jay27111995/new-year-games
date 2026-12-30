@@ -136,13 +136,14 @@ test("blank names default to Team N, custom names are used", async () => {
 });
 
 // ---- topics ----
-test("topic menu lists the Stockholm and songs topics", async () => {
+test("topic menu lists all three topics", async () => {
   const app = await load();
   app.begin();
   const labels = app.topicButtons().map((b) => b.textContent);
-  assert.strictEqual(labels.length, 2);
+  assert.strictEqual(labels.length, 3);
   assert(labels[0].includes("Stockholm"));
   assert(labels[1].includes("Tamil & Hindi"));
+  assert(labels[2].includes("World events"));
 });
 
 const SHUFFLED = `const TOPICS = [{id: "s", title: "Shuf", shuffle: true, questions: [
@@ -325,6 +326,17 @@ test("the songs topic mixes Tamil and Hindi and can be played end to end", async
   assert.strictEqual(app.playTopic(() => [1]), songs.questions.length);
   app.click("finish-btn");
   assert.strictEqual(app.text("winner"), "Team 2 wins!");
+});
+
+test("the world events topic can be played end to end", async () => {
+  const topics = new Function(fs.readFileSync(path.join(ROOT, "questions.js"), "utf8") + "; return TOPICS;")();
+  const topic = topics.find((x) => x.id === "current-affairs");
+  const app = await load();
+  app.begin(2);
+  app.click(app.topicButtons()[2]);
+  assert.strictEqual(app.playTopic(() => [0]), topic.questions.length);
+  app.click("finish-btn");
+  assert.strictEqual(app.text("winner"), "Team 1 wins!");
 });
 
 (async () => {
