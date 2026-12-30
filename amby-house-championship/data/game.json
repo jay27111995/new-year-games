@@ -1,0 +1,178 @@
+{
+  "title": "F.A.A.H.C",
+  "subtitle": "Fourth Annual Amby House Championship",
+  "values": [200, 400, 600, 800, 1000],
+  "wagerCount": 3,
+  "categories": [
+    {
+      "name": "Guess-timate",
+      "clues": [
+        {
+          "question": "How many keys are on a standard piano?",
+          "answer": "88",
+          "value": 600
+        },
+        {
+          "question": "How many dimples are on a typical golf ball?",
+          "answer": "336",
+          "value": 600
+        },
+        {
+          "question": "Which year was Picasso born?",
+          "answer": "1881",
+          "value": 600
+        },
+        {
+          "question": "How many episodes of Friends are there?",
+          "answer": "236",
+          "value": 600
+        },
+        {
+          "question": "How many miles is the equator (around Earth)?",
+          "answer": "24,901",
+          "value": 600
+        }
+      ]
+    },
+    {
+      "name": "Which one is AI?",
+      "clues": [
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI1.png",
+          "imageLabels": ["Left", "Right"],
+          "answer": "Left"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI2.png",
+          "imageLabels": ["Left", "Right"],
+          "answer": "Right"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI3.png",
+          "imageLabels": ["Left", "Right"],
+          "answer": "Left"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI4.png",
+          "imageLabels": ["Left", "Right"],
+          "answer": "Left"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI5.png",
+          "imageLabels": ["Left", "Right"],
+          "answer": "Right"
+        }
+      ]
+    },
+    {
+      "name": "Team Challenges",
+      "clues": [
+        {
+          "question": "Three way rock-paper-scissors (first to 3 wins)",
+          "answer": "Who won?"
+        },
+        {
+          "question": "First team to show the host a selfie with every teammate in frame!",
+          "answer": "Who won?",
+          "timed": true
+        },
+        {
+          "question": "Under 30 seconds: Who can name the most animals?",
+          "answer": "Who won?"
+        },
+        {
+          "question": "First to solve this math problem!",
+          "image": "Pictures/Math.png",
+          "imageLabels": ["Equation"],
+          "answer": "30",
+          "timed": true
+        },
+        {
+          "question": "First team to line up shortest to tallest - every teammate, no gaps!",
+          "answer": "Who won?",
+          "timed": true
+        }
+      ]
+    },
+    {
+      "name": "Host Lore",
+      "clues": [
+        {
+          "question": "Favorite ice cream flavor?",
+          "answer": "Mint chocolate chip"
+        },
+        {
+          "question": "What sport did the host play in high school?",
+          "answer": "Soccer"
+        },
+        {
+          "question": "How old is the house plant on the trivia table?",
+          "answer": "3 years"
+        },
+        {
+          "question": "What is the host’s shoe size?",
+          "answer": "10"
+        },
+        {
+          "question": "How many cities has the host lived in?",
+          "answer": "4"
+        }
+      ]
+    },
+    {
+      "name": "Bollywood",
+      "clues": [
+        {
+          "question": "In Dil Chahta Hai, Aamir Khan’s character is named this.",
+          "answer": "Akash"
+        },
+        {
+          "question": "Who directed Dil Chahta Hai?",
+          "answer": "Farhan Akhtar"
+        },
+        {
+          "question": "Who played Gabbar Singh in Sholay?",
+          "answer": "Amjad Khan"
+        },
+        {
+          "question": "This was Shah Rukh Khan’s debut film.",
+          "answer": "Deewana"
+        },
+        {
+          "question": "This 1957 film was India’s first Oscar nominee for Best Foreign Language Film.",
+          "answer": "Mother India"
+        }
+      ]
+    },
+    {
+      "name": "India",
+      "clues": [
+        {
+          "question": "Which Indian city is called the 'Pink City'?",
+          "answer": "Jaipur"
+        },
+        {
+          "question": "How many spokes on the Ashoka Chakra?",
+          "answer": "24"
+        },
+        {
+          "question": "Which is the smallest state by area?",
+          "answer": "Goa"
+        },
+        {
+          "question": "Which year did India become a republic?",
+          "answer": "1950"
+        },
+        {
+          "question": "How many major languages does India have? (within 10)",
+          "answer": "121"
+        }
+      ]
+    }
+  ]
+}

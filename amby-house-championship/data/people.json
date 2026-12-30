@@ -1,0 +1,54 @@
+{
+  "blurb": "Edit each guest’s name here. The setup screen assigns teams.",
+  "teams": [
+    {
+      "id": "red",
+      "name": "Red",
+      "color": "#e10600"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow",
+      "color": "#ffd000"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "color": "#ff7a00"
+    }
+  ],
+  "people": [
+    {
+      "id": "adi",
+      "name": "Adi"
+    },
+    {
+      "id": "harsh",
+      "name": "Harsh"
+    },
+    {
+      "id": "gowtham",
+      "name": "Gowtham"
+    },
+    {
+      "id": "vimala",
+      "name": "Vimala"
+    },
+    {
+      "id": "kishore",
+      "name": "Kishore"
+    },
+    {
+      "id": "vasanth",
+      "name": "Vasanth"
+    },
+    {
+      "id": "vignesh",
+      "name": "Vignesh"
+    },
+    {
+      "id": "sneha",
+      "name": "Sneha"
+    }
+  ]
+}

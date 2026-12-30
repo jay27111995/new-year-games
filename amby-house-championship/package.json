@@ -1,0 +1,8 @@
+{
+  "name": "faahc",
+  "private": true,
+  "description": "F.A.A.H.C — Fourth Annual Amby House Championship. Local Jeopardy-style game board.",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  }
+}

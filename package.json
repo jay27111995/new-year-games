@@ -2,7 +2,8 @@
   "name": "new-year-games",
   "private": true,
   "scripts": {
-    "test": "node test/run.js"
+    "test": "node test/run.js",
+    "test:amby": "node test/amby.js"
   },
   "devDependencies": {
     "jsdom": "16.7.0"

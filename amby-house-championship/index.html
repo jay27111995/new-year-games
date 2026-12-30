@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F.A.A.H.C — Fourth Annual Amby House Championship</title>
+    <meta name="description" content="Local Jeopardy-style board for the Fourth Annual Amby House Championship." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23111111'/><rect x='6' y='6' width='52' height='52' rx='8' fill='%23ffe14a' stroke='%23e10600' stroke-width='4'/><text x='32' y='46' text-anchor='middle' font-size='32' font-family='Impact' fill='%23e10600'>F</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=timed-1" />
+  </head>
+  <body>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="app">
+      <section id="view-boot" class="view view-boot" data-view="boot">
+        <p class="boot-kicker">F.A.A.H.C</p>
+        <h1 class="boot-title">Loading the board…</h1>
+        <p id="boot-status" class="boot-status">Fetching game data</p>
+      </section>
+
+      <section id="view-setup" class="view view-setup hidden" data-view="setup" hidden>
+        <div class="setup-frame">
+          <h1 class="display-title">F.A.A.H.C</h1>
+          <p class="display-sub" id="setup-subtitle">Fourth Annual Amby House Championship</p>
+          <div class="gold-rule"></div>
+          <p class="setup-lead" id="setup-lead"></p>
+          <p id="draft-status" class="draft-status">8 unassigned</p>
+          <div id="draft-board" class="draft-board"></div>
+
+          <div class="setup-actions">
+            <button type="button" id="btn-shuffle" class="btn btn-ghost btn-lg">Shuffle teams</button>
+            <button type="button" id="btn-start" class="btn btn-gold btn-lg" disabled>Begin Championship</button>
+            <button type="button" id="btn-resume" class="btn btn-ghost btn-lg hidden">Resume Championship</button>
+          </div>
+
+          <div class="setup-tools">
+            <label class="file-load">
+              <input id="json-input" type="file" accept="application/json,.json" />
+              Load JSON
+            </label>
+            <button type="button" id="btn-clear-save" class="btn btn-text">Clear saved game</button>
+          </div>
+          <p id="setup-error" class="setup-error" hidden></p>
+        </div>
+      </section>
+
+      <section id="view-board" class="view view-board hidden" data-view="board" hidden>
+        <header class="board-header">
+          <div class="board-brand">
+            <p class="board-kicker">Fourth Annual Amby House Championship</p>
+            <h1 class="board-title">F.A.A.H.C</h1>
+          </div>
+          <div class="board-controls">
+            <button type="button" id="btn-end-game" class="icon-btn" title="End championship">End game</button>
+            <button type="button" id="btn-fullscreen" class="icon-btn" title="Fullscreen (F)">Fullscreen</button>
+            <button type="button" id="btn-host" class="icon-btn" title="Host controls (H)">Host</button>
+          </div>
+        </header>
+        <div id="board-grid" class="board-grid" role="grid" aria-label="Game board"></div>
+        <footer id="scoreboard" class="scoreboard"></footer>
+      </section>
+    </div>
+
+    <div id="overlay-clue" class="overlay overlay-clue hidden" hidden>
+      <div class="clue-shell">
+        <header class="clue-top">
+          <p id="clue-category" class="clue-category"></p>
+          <p id="clue-faahcd-badge" class="clue-faahcd-badge hidden" hidden>FAAHC'd</p>
+          <p id="clue-value" class="clue-value"></p>
+        </header>
+        <div class="clue-body">
+          <div id="clue-ready" class="clue-ready hidden" hidden>
+            <p class="clue-ready-kicker">Timed challenge</p>
+            <p class="clue-ready-title">Get ready!</p>
+          </div>
+          <p id="clue-question" class="clue-question"></p>
+          <div id="clue-media" class="clue-media hidden" hidden></div>
+          <p id="clue-answer" class="clue-answer hidden" hidden></p>
+        </div>
+        <div class="clue-actions">
+          <button type="button" id="btn-clue-go" class="btn btn-gold btn-lg hidden" hidden>Reveal challenge</button>
+          <button type="button" id="btn-reveal" class="btn btn-gold btn-lg">Show answer</button>
+          <button type="button" id="btn-close-clue" class="btn btn-ghost">Back to board</button>
+          <button type="button" id="btn-restore-tile" class="btn btn-text">Mark unused</button>
+        </div>
+        <div id="clue-scoring" class="clue-scoring"></div>
+      </div>
+    </div>
+
+    <div id="overlay-faahcd" class="overlay overlay-faahcd hidden" hidden>
+      <div class="faahcd-panel">
+        <div class="faahcd-burst" aria-hidden="true"></div>
+        <p class="faahcd-kicker">Wager tile</p>
+        <h2 id="faahcd-title" class="faahcd-title">
+          <span class="faahcd-you">You are</span>
+          <span class="faahcd-name">FAAHC'd</span>
+        </h2>
+        <p id="faahcd-copy" class="faahcd-copy">Wager extra points. A hit pays wager + the tile; a miss loses only the wager.</p>
+
+        <button type="button" id="btn-faahcd-go" class="btn btn-gold btn-lg">Let’s go</button>
+
+        <div id="faahcd-teams" class="faahcd-teams hidden" hidden></div>
+
+        <form id="faahcd-form" class="faahcd-form hidden" hidden>
+          <label class="faahcd-label" for="faahcd-amount">Wager</label>
+          <input id="faahcd-amount" name="wager" type="number" min="0" step="1" inputmode="numeric" required />
+          <p id="faahcd-range" class="faahcd-range"></p>
+          <div class="faahcd-presets">
+            <button type="button" id="btn-wager-face" class="btn btn-ghost">Face value</button>
+            <button type="button" id="btn-wager-all" class="btn btn-ghost">All in</button>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg">Lock wager</button>
+        </form>
+
+        <button type="button" id="btn-faahcd-cancel" class="btn btn-text">Back to board</button>
+      </div>
+    </div>
+
+    <aside id="overlay-host" class="overlay overlay-host hidden" hidden>
+      <div class="host-panel">
+        <header class="host-head">
+          <h2>Host controls</h2>
+          <button type="button" id="btn-close-host" class="icon-btn">Close</button>
+        </header>
+        <p class="host-copy">Scores, used tiles, FAAHC'd locations, and teams are saved in this browser. After the board, use End game to see the final scores.</p>
+        <div class="host-block">
+          <h3>FAAHC'd tiles</h3>
+          <div id="host-wagers" class="host-wagers">Start a championship to place them.</div>
+        </div>
+        <div class="host-block">
+          <h3>Teams</h3>
+          <div id="host-teams"></div>
+        </div>
+        <div class="host-block host-buttons">
+          <button type="button" id="btn-host-end" class="btn btn-ghost">End game</button>
+          <button type="button" id="btn-reset-tiles" class="btn btn-ghost">Reset used tiles</button>
+          <button type="button" id="btn-reset-scores" class="btn btn-ghost">Reset scores</button>
+          <button type="button" id="btn-new-game" class="btn btn-ghost">New championship</button>
+        </div>
+        <div class="host-block">
+          <h3>Shortcuts</h3>
+          <ul class="shortcut-list">
+            <li><kbd>Space</kbd> Show or hide the answer</li>
+            <li><kbd>Esc</kbd> Close clue or host panel</li>
+            <li><kbd>F</kbd> Toggle fullscreen</li>
+            <li><kbd>H</kbd> Open host controls</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <div id="overlay-end" class="overlay overlay-missions hidden" hidden>
+      <div class="missions-shell">
+        <header class="missions-head">
+          <div>
+            <p class="missions-kicker">Final scores</p>
+            <h2 id="end-title">End of night</h2>
+          </div>
+          <button type="button" id="btn-close-end" class="icon-btn">Close</button>
+        </header>
+        <p class="missions-lead" id="end-lead">Here is how the night ended.</p>
+        <div id="end-body" class="end-body"></div>
+        <div class="missions-actions">
+          <button type="button" id="btn-crown" class="btn btn-gold btn-lg">Crown winner</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-winner" class="overlay overlay-winner hidden" hidden>
+      <div class="winner-panel">
+        <div class="faahcd-burst" aria-hidden="true"></div>
+        <p class="winner-kicker">Champion</p>
+        <h2 class="winner-title">You’re FAAHC’ing Amazing!</h2>
+        <p id="winner-team" class="winner-team"></p>
+        <p id="winner-roster" class="winner-roster"></p>
+        <p id="winner-score" class="winner-score"></p>
+        <button type="button" id="btn-winner-close" class="btn btn-gold btn-lg">Back to board</button>
+      </div>
+    </div>
+
+    <script src="js/app.js?v=wager-600"></script>
+  </body>
+</html>
