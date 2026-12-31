@@ -100,27 +100,27 @@
       ]
     },
     {
-      "name": "Host Lore",
+      "name": "🎵 Tamil & Hindi Songs",
       "clues": [
         {
-          "question": "Favorite ice cream flavor?",
-          "answer": "Mint chocolate chip"
+          "question": "“Tum Hi Ho” is from which Hindi film?",
+          "answer": "Aashiqui 2"
         },
         {
-          "question": "What sport did the host play in high school?",
-          "answer": "Soccer"
+          "question": "“Why This Kolaveri Di” is from which Tamil film?",
+          "answer": "3"
         },
         {
-          "question": "How old is the house plant on the trivia table?",
-          "answer": "3 years"
+          "question": "“Chaiyya Chaiyya” is from which Hindi film?",
+          "answer": "Dil Se.."
         },
         {
-          "question": "What is the host’s shoe size?",
-          "answer": "10"
+          "question": "“Vaathi Coming” is from which Vijay film?",
+          "answer": "Master"
         },
         {
-          "question": "How many cities has the host lived in?",
-          "answer": "4"
+          "question": "“Munbe Vaa” is from which Tamil film?",
+          "answer": "Sillunu Oru Kaadhal"
         }
       ]
     },
