@@ -1,7 +1,7 @@
 {
-  "name": "jay-ash-quiz-championship",
+  "name": "ash-jay-quiz-championship",
   "private": true,
-  "description": "Jay Ash Quiz Championship. Local Jeopardy-style game board.",
+  "description": "Ash Jay Quiz Championship. Local Jeopardy-style game board.",
   "scripts": {
     "start": "python3 -m http.server 8080"
   }

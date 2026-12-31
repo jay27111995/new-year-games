@@ -1,6 +1,6 @@
-# Jay Ash Quiz Championship
+# Ash Jay Quiz Championship
 
-**Jay Ash Quiz Championship** — a local, full-screen Jeopardy-style board. No backend. Open it on a laptop, fling it to a TV, and host from the same browser.
+**Ash Jay Quiz Championship** — a local, full-screen Jeopardy-style board. No backend. Open it on a laptop, fling it to a TV, and host from the same browser.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ If you must open the files directly (`file://`), use **Load JSON** on the title 
 
 ```json
 {
-  "title": "Jay Ash Quiz Championship",
+  "title": "Ash Jay Quiz Championship",
   "subtitle": "New Year Games",
   "values": [200, 400, 600, 800, 1000],
   "categories": [

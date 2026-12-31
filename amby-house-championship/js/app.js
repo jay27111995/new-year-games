@@ -205,7 +205,7 @@
       }
     }
     return {
-      title: data.title || "Jay Ash Quiz Championship",
+      title: data.title || "Ash Jay Quiz Championship",
       subtitle: data.subtitle || "New Year Games",
       values,
       categories: data.categories,
