@@ -70,36 +70,6 @@
       ]
     },
     {
-      "name": "Team Challenges",
-      "clues": [
-        {
-          "question": "Three way rock-paper-scissors (first to 3 wins)",
-          "answer": "Who won?"
-        },
-        {
-          "question": "First team to show the host a selfie with every teammate in frame!",
-          "answer": "Who won?",
-          "timed": true
-        },
-        {
-          "question": "Under 30 seconds: Who can name the most animals?",
-          "answer": "Who won?"
-        },
-        {
-          "question": "First to solve this math problem!",
-          "image": "Pictures/Math.png",
-          "imageLabels": ["Equation"],
-          "answer": "30",
-          "timed": true
-        },
-        {
-          "question": "First team to line up shortest to tallest - every teammate, no gaps!",
-          "answer": "Who won?",
-          "timed": true
-        }
-      ]
-    },
-    {
       "name": "🎵 Tamil & Hindi Songs",
       "clues": [
         {
