@@ -805,7 +805,7 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: clamp(1.1rem, 2.8vh, 1.8rem);
-  color: var(--ink);
+  color: var(--yellow);
   text-align: center;
 }
 

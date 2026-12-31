@@ -36,6 +36,56 @@
       ]
     },
     {
+      "name": "Which one is AI?",
+      "clues": [
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI1.png",
+          "imageLabels": [
+            "Left",
+            "Right"
+          ],
+          "answer": "Left"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI2.png",
+          "imageLabels": [
+            "Left",
+            "Right"
+          ],
+          "answer": "Right"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI3.png",
+          "imageLabels": [
+            "Left",
+            "Right"
+          ],
+          "answer": "Left"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI4.png",
+          "imageLabels": [
+            "Left",
+            "Right"
+          ],
+          "answer": "Left"
+        },
+        {
+          "question": "Which one is AI?",
+          "image": "Pictures/AI5.png",
+          "imageLabels": [
+            "Left",
+            "Right"
+          ],
+          "answer": "Right"
+        }
+      ]
+    },
+    {
       "name": "🇸🇪 Fika & Facts",
       "clues": [
         {

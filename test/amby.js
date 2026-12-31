@@ -129,12 +129,12 @@ test("data/game.json is valid and all its images exist", () => {
   }
 });
 
-test("the final board has 5 categories x 5 questions worth 15,000 points with no per-clue overrides", () => {
+test("the final board has 6 categories x 5 questions worth 18,000 points with no per-clue overrides", () => {
   const game = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game.json"), "utf8"));
   assert.deepStrictEqual(game.values, [200, 400, 600, 800, 1000]);
-  assert.strictEqual(game.categories.length, 5);
+  assert.strictEqual(game.categories.length, 6);
   assert.deepStrictEqual(game.categories.map((c) => c.name), [
-    "🇮🇳 The Great Indian Rewind", "🇸🇪 Fika & Facts", "🏆 The Sporting Scoop",
+    "🇮🇳 The Great Indian Rewind", "Which one is AI?", "🇸🇪 Fika & Facts", "🏆 The Sporting Scoop",
     "🎬 Popcorn & Plot Twists", "🧩 What’s the Connection?",
   ]);
   let total = 0;
@@ -146,7 +146,7 @@ test("the final board has 5 categories x 5 questions worth 15,000 points with no
       total += game.values[i];
     });
   }
-  assert.strictEqual(total, 15000);
+  assert.strictEqual(total, 18000);
 });
 
 test("data/people.json lists exactly our 8 friends and 2 teams", () => {
@@ -349,10 +349,23 @@ test("Space also reveals a timed challenge", () =>
     assert.strictEqual(app.visible("clue-question"), true);
   }));
 
+test("Which one is AI? shows a picture with Left/Right labels and reveals the answer", () =>
+  withApp({game: "real"}, (app) => {
+    app.startGame();
+    app.click(app.tiles()[1]); // category 2, 200 points
+    assert.strictEqual(app.$("clue-category").textContent, "Which one is AI?");
+    assert.strictEqual(app.$("clue-question").textContent, "Which one is AI?");
+    const img = app.$("clue-media").querySelector("img");
+    assert(img && img.getAttribute("src") === "Pictures/AI1.png", "clue image should be AI1.png");
+    assert.deepStrictEqual([...app.$("clue-media").querySelectorAll(".clue-media-labels p")].map((p) => p.textContent), ["Left", "Right"]);
+    app.click("btn-reveal");
+    assert.strictEqual(app.$("clue-answer").textContent, "Left");
+  }));
+
 test("multi-line clues (What's the Connection?) keep their line breaks", () =>
   withApp({game: "real"}, (app) => {
     app.startGame();
-    app.click(app.tiles()[4]); // last category, 200 points
+    app.click(app.tiles()[5]); // last category, 200 points
     assert.strictEqual(app.$("clue-category").textContent, "🧩 What’s the Connection?");
     assert.deepStrictEqual(app.$("clue-question").textContent.split("\n"), ["•  Pikachu", "•  Gotta Catch ’Em All", "•  30th anniversary"]);
     app.click("btn-reveal");
