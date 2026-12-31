@@ -7,7 +7,7 @@ const {JSDOM} = require("jsdom");
 
 const ROOT = path.join(__dirname, "..", "amby-house-championship");
 const STATE_KEY = "faahc-state-v3";
-const FRIENDS = ["Adi", "Harsh", "Gowtham", "Vimala", "Kishore", "Vasanth", "Vignesh", "Sneha"];
+const FRIENDS = ["Adi", "Harsh", "Kishore", "Vasanth", "Vignesh", "Sneha"];
 
 // Small board with known positions. Tile order in the grid is row by row:
 // A1 B1 / A2 B2 / A3 B3. B2 is a timed clue.
@@ -148,10 +148,10 @@ test("the final board has 6 categories x 5 questions worth 18,000 points with no
   assert.strictEqual(total, 18000);
 });
 
-test("data/people.json lists exactly our 8 friends and 2 teams", () => {
+test("data/people.json lists exactly our 6 friends and 2 teams", () => {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, "data/people.json"), "utf8"));
   assert.deepStrictEqual(p.people.map((x) => x.name), FRIENDS);
-  assert.strictEqual(new Set(p.people.map((x) => x.id)).size, 8, "ids must be unique");
+  assert.strictEqual(new Set(p.people.map((x) => x.id)).size, 6, "ids must be unique");
   assert.deepStrictEqual(p.teams.map((t) => t.name), ["Red", "Yellow"]);
   assert(p.people.every((x) => !("mission" in x)));
 });
@@ -165,10 +165,10 @@ test("the real board renders a header per category and every tile", () =>
   }));
 
 // ---------- setup ----------
-test("setup starts with 8 unassigned guests, 2 empty teams and a disabled start button", () =>
+test("setup starts with 6 unassigned guests, 2 empty teams and a disabled start button", () =>
   withApp({}, (app) => {
     assert.strictEqual(app.view(), "view-setup");
-    assert(app.$("draft-status").textContent.startsWith("8 unassigned"));
+    assert(app.$("draft-status").textContent.startsWith("6 unassigned"));
     assert.strictEqual(app.columns().length, 3, "pool + two teams");
     assert.strictEqual(app.$("btn-start").disabled, true);
     assert.strictEqual(app.visible("btn-resume"), false);
@@ -181,7 +181,7 @@ test("clicking a guest then a team seats them; start needs both teams to have so
     assert.strictEqual(app.$("btn-start").disabled, true, "only one team has a guest");
     app.seat("Harsh", 2);
     assert.strictEqual(app.$("btn-start").disabled, false);
-    assert(app.$("draft-status").textContent.startsWith("6 unassigned"));
+    assert(app.$("draft-status").textContent.startsWith("4 unassigned"));
   }));
 
 test("double-clicking a seated guest sends them back to unassigned", () =>
@@ -189,7 +189,7 @@ test("double-clicking a seated guest sends them back to unassigned", () =>
     app.seat("Adi", 1);
     app.chip("Adi").dispatchEvent(new app.window.MouseEvent("dblclick", {bubbles: true}));
     assert(app.columns()[0].textContent.includes("Adi"));
-    assert(app.$("draft-status").textContent.startsWith("8 unassigned"));
+    assert(app.$("draft-status").textContent.startsWith("6 unassigned"));
   }));
 
 test("a guest can be moved from one team to the other", () =>
@@ -200,13 +200,13 @@ test("a guest can be moved from one team to the other", () =>
     assert(app.columns()[2].textContent.includes("Adi"));
   }));
 
-test("shuffle seats all 8 friends, 4 per team, each exactly once", () =>
+test("shuffle seats all 6 friends, 3 per team, each exactly once", () =>
   withApp({}, (app) => {
     app.shuffle();
     const teams = [app.columns()[1], app.columns()[2]].map((c) => [...c.querySelectorAll(".draft-chip")].map((x) => x.textContent));
-    assert.deepStrictEqual(teams.map((t) => t.length), [4, 4]);
+    assert.deepStrictEqual(teams.map((t) => t.length), [3, 3]);
     assert.deepStrictEqual([...teams[0], ...teams[1]].sort(), [...FRIENDS].sort());
-    assert(app.$("draft-status").textContent.startsWith("All 8 guests seated"));
+    assert(app.$("draft-status").textContent.startsWith("All 6 guests seated"));
     assert.strictEqual(app.$("btn-start").disabled, false);
   }));
 
@@ -469,7 +469,7 @@ test("New championship clears teams, scores and tiles when confirmed", () =>
     app.host();
     app.click("btn-new-game");
     assert.strictEqual(app.view(), "view-setup");
-    assert(app.$("draft-status").textContent.startsWith("8 unassigned"));
+    assert(app.$("draft-status").textContent.startsWith("6 unassigned"));
     assert.strictEqual(app.$("btn-start").disabled, true);
   }));
 
@@ -495,7 +495,7 @@ test("a reload offers Resume, which restores scores, used tiles and teams", asyn
     assert.strictEqual(app.view(), "view-setup");
     assert.strictEqual(app.visible("btn-resume"), true);
     assert.strictEqual(app.$("btn-start").textContent, "New board (keep teams)");
-    assert(app.$("draft-status").textContent.startsWith("All 8 guests seated"));
+    assert(app.$("draft-status").textContent.startsWith("All 6 guests seated"));
     app.click("btn-resume");
     assert.deepStrictEqual(app.scores(), ["200", "0"]);
     assert(app.tile("A1").classList.contains("is-used"));
@@ -528,7 +528,7 @@ test("Clear saved game wipes seating and progress", async () => {
   });
   await withApp({store}, (app) => {
     app.click("btn-clear-save");
-    assert(app.$("draft-status").textContent.startsWith("8 unassigned"));
+    assert(app.$("draft-status").textContent.startsWith("6 unassigned"));
     assert.strictEqual(app.visible("btn-resume"), false);
   });
 });
@@ -547,7 +547,7 @@ test("an old 3-team save loads into the 2-team layout without errors", async () 
   });
   await withApp({store}, (app) => {
     assert.strictEqual(app.columns().length, 3);
-    assert(app.$("draft-status").textContent.startsWith("6 unassigned"), "Orange's guest goes back to unassigned");
+    assert(app.$("draft-status").textContent.startsWith("4 unassigned"), "Orange's guest goes back to unassigned");
     app.click("btn-resume");
     assert.deepStrictEqual(app.teamNames(), ["Red", "Yellow"]);
     assert.deepStrictEqual(app.scores(), ["300", "100"]);
@@ -593,7 +593,7 @@ test("Crown winner names the leading team, their roster and score", () =>
     assert.strictEqual(app.$("winner-team").textContent, "Red");
     assert.strictEqual(app.$("winner-score").textContent, "200 points");
     const roster = app.$("winner-roster").textContent.split(" · ");
-    assert.strictEqual(roster.length, 4);
+    assert.strictEqual(roster.length, 3);
     assert(roster.every((n) => FRIENDS.includes(n)));
     app.click("btn-winner-close");
     assert.strictEqual(app.visible("overlay-winner"), false);
