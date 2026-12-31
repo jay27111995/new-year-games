@@ -764,6 +764,7 @@
       ? `${money(extras.wager)} + ${money(face)}`
       : money(value);
     els.clueQuestion.textContent = String(clue.question || "").trim();
+    els.clueQuestion.classList.toggle("is-long", els.clueQuestion.textContent.length > 160);
     els.clueQuestion.classList.remove("is-dim");
     els.clueAnswer.textContent = clue.answer;
     els.clueAnswer.classList.add("hidden");

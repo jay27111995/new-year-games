@@ -1,11 +1,67 @@
 {
   "title": "Ash Jay Quiz Championship",
   "subtitle": "New Year Games",
-  "values": [200, 400, 600, 800, 1000],
+  "values": [
+    200,
+    400,
+    600,
+    800,
+    1000
+  ],
   "wagerCount": 3,
   "categories": [
     {
-      "name": "🏏 Sports in 2026",
+      "name": "🇮🇳 The Great Indian Rewind",
+      "clues": [
+        {
+          "question": "In May 2026, an unlikely creature achieved what many Indian politicians dream of — attracting over 15 million Instagram followers within days. Which creature was it?",
+          "answer": "Cockroach (Cockroach Janta Party)"
+        },
+        {
+          "question": "Three Indian teenagers won the 2026 Earth Prize for developing an innovative solution to remove microplastics from water using the discarded seeds of which fruit?",
+          "answer": "Tamarind (imli)"
+        },
+        {
+          "question": "In February 2026, an Indian city brought together some of the biggest names in artificial intelligence, including Sam Altman and Sundar Pichai, for the India AI Impact Summit. Which city hosted the event?",
+          "answer": "New Delhi"
+        },
+        {
+          "question": "During the 2026 Cockroach Janta Party protests, PM Modi’s video address sparked memes for two unusual choices. What were they?",
+          "answer": "A selfie-style camera angle and saying “Friends” instead of “Mitron”"
+        },
+        {
+          "question": "In 2026, an Indian-origin woman took charge of a global gaming brand that has spent decades competing with PlayStation. Which brand?",
+          "answer": "Xbox (Asha Sharma)"
+        }
+      ]
+    },
+    {
+      "name": "🇸🇪 Fika & Facts",
+      "clues": [
+        {
+          "question": "On April Fool’s Day 2026, Sweden reduced VAT on groceries from 12% to what percentage? Thankfully, it wasn’t a joke!",
+          "answer": "6%"
+        },
+        {
+          "question": "While most Swedes were lighting bonfires on Valborg 2026, one particularly important Swede had 80 birthday candles to blow out. Who?",
+          "answer": "King Carl XVI Gustaf"
+        },
+        {
+          "question": "A Swedish gaming company narrowly avoided a strike in September 2026. Which famously addictive game involving colourful sweets made this company internationally successful?",
+          "answer": "Candy Crush Saga"
+        },
+        {
+          "question": "Sweden’s King and Queen moved their golden wedding anniversary celebrations forward by six days to avoid competing with which Swedish tradition?",
+          "answer": "Midsommar"
+        },
+        {
+          "question": "Sweden held its general election in September 2026, but parliament elected its prime minister on November 30. Who got his old job back?",
+          "answer": "Ulf Kristersson"
+        }
+      ]
+    },
+    {
+      "name": "🏆 The Sporting Scoop",
       "clues": [
         {
           "question": "After spending 18 seasons hearing jokes about never winning the IPL, which team won its second consecutive IPL trophy in 2026?",
@@ -24,159 +80,24 @@
           "answer": "USA, Canada and Mexico"
         },
         {
-          "question": "In 2026, an Indian brother-sister duo made international headlines. The brother defeated Magnus Carlsen twice to win Norway Chess, while his sister won the Women’s Candidates Tournament, earning a shot at the world championship. Can you name both siblings?",
+          "question": "In 2026, an Indian brother-sister duo made international headlines. The brother defeated Magnus Carlsen twice to win Norway Chess, while his sister won the Women’s Candidates Tournament, earning a shot at the world championship. Name both siblings.",
           "answer": "Rameshbabu Praggnanandhaa and Rameshbabu Vaishali"
         }
       ]
     },
     {
-      "name": "Which one is AI?",
-      "clues": [
-        {
-          "question": "Which one is AI?",
-          "image": "Pictures/AI1.png",
-          "imageLabels": ["Left", "Right"],
-          "answer": "Left"
-        },
-        {
-          "question": "Which one is AI?",
-          "image": "Pictures/AI2.png",
-          "imageLabels": ["Left", "Right"],
-          "answer": "Right"
-        },
-        {
-          "question": "Which one is AI?",
-          "image": "Pictures/AI3.png",
-          "imageLabels": ["Left", "Right"],
-          "answer": "Left"
-        },
-        {
-          "question": "Which one is AI?",
-          "image": "Pictures/AI4.png",
-          "imageLabels": ["Left", "Right"],
-          "answer": "Left"
-        },
-        {
-          "question": "Which one is AI?",
-          "image": "Pictures/AI5.png",
-          "imageLabels": ["Left", "Right"],
-          "answer": "Right"
-        }
-      ]
-    },
-    {
-      "name": "🎵 Tamil & Hindi Songs",
-      "clues": [
-        {
-          "question": "“Tum Hi Ho” is from which Hindi film?",
-          "answer": "Aashiqui 2"
-        },
-        {
-          "question": "“Why This Kolaveri Di” is from which Tamil film?",
-          "answer": "3"
-        },
-        {
-          "question": "“Chaiyya Chaiyya” is from which Hindi film?",
-          "answer": "Dil Se.."
-        },
-        {
-          "question": "“Vaathi Coming” is from which Vijay film?",
-          "answer": "Master"
-        },
-        {
-          "question": "“Munbe Vaa” is from which Tamil film?",
-          "answer": "Sillunu Oru Kaadhal"
-        }
-      ]
-    },
-    {
-      "name": "🇸🇪 Sweden in 2026",
-      "clues": [
-        {
-          "question": "A Swedish gaming company narrowly avoided a strike in September 2026. Which famously addictive game involving colourful sweets made this company internationally successful?",
-          "answer": "Candy Crush Saga"
-        },
-        {
-          "question": "On April Fool’s Day 2026, Sweden reduced VAT on groceries from 12% to what percentage? Thankfully, it wasn’t a joke!",
-          "answer": "6%"
-        },
-        {
-          "question": "While most Swedes were lighting bonfires on Valborg 2026, one particularly important Swede had 80 birthday candles to blow out. Who?",
-          "answer": "King Carl XVI Gustaf"
-        },
-        {
-          "question": "Sweden’s King and Queen moved their golden wedding anniversary celebrations forward by six days to avoid competing with which Swedish tradition?",
-          "answer": "Midsommar"
-        },
-        {
-          "question": "Sweden held its general election in September 2026, but parliament elected its prime minister on November 30. Who got his old job back?",
-          "answer": "Ulf Kristersson"
-        }
-      ]
-    },
-    {
-      "name": "India",
-      "clues": [
-        {
-          "question": "Which Indian city is called the 'Pink City'?",
-          "answer": "Jaipur"
-        },
-        {
-          "question": "How many spokes on the Ashoka Chakra?",
-          "answer": "24"
-        },
-        {
-          "question": "Which is the smallest state by area?",
-          "answer": "Goa"
-        },
-        {
-          "question": "Which year did India become a republic?",
-          "answer": "1950"
-        },
-        {
-          "question": "How many major languages does India have? (within 10)",
-          "answer": "121"
-        }
-      ]
-    },
-    {
-      "name": "🌍 World events 2021-2026",
-      "clues": [
-        {
-          "question": "Which country won the 2022 FIFA World Cup in Qatar?",
-          "answer": "Argentina"
-        },
-        {
-          "question": "Which chatbot did OpenAI launch in November 2022?",
-          "answer": "ChatGPT"
-        },
-        {
-          "question": "Which country became NATO’s 32nd member in March 2024?",
-          "answer": "Sweden"
-        },
-        {
-          "question": "In August 2023, Chandrayaan-3 made India the first country to land near which part of the Moon?",
-          "answer": "The south pole region"
-        },
-        {
-          "question": "Which team won its first IPL title in 2025?",
-          "answer": "Royal Challengers Bengaluru"
-        }
-      ]
-    },
-    {
-      "name": "🎬 Movies & Entertainment in 2026",
+      "name": "🎬 Popcorn & Plot Twists",
       "clues": [
         {
           "question": "Georgekutty returned to the big screen in 2026, proving once again that watching too many movies can be a useful life skill — especially when the police come knocking. Which film franchise released its third instalment?",
           "answer": "Drishyam"
         },
         {
-          "question": "In 2026, a Bollywood actor found himself facing a non-cooperation directive from the Federation of Western India Cine Employees (FWICE) after his controversial exit from a movie. Which actor was at the centre of this controversy?",
+          "question": "In 2026, a Bollywood actor faced a non-cooperation directive from the Federation of Western India Cine Employees (FWICE) after his controversial exit from Farhan Akhtar’s Don 3. Who was the actor?",
           "answer": "Ranveer Singh"
         },
         {
-          "question": "The Tamil film Dorothy received a standing ovation at the Toronto International Film Festival in 2026. Its leading actress had previously won a National Film Award for portraying the legendary actress Savitri in Mahanati. Can you name the actress?",
+          "question": "The Tamil film Dorothy received a standing ovation at the Toronto International Film Festival in 2026. Its leading actress had previously won a National Film Award for portraying the legendary actress Savitri in Mahanati. Name the actress.",
           "answer": "Keerthy Suresh"
         },
         {
@@ -186,6 +107,31 @@
         {
           "question": "India’s official entry for the Oscars, announced in 2026, was a film titled Gondhal. It wasn’t made in Hindi or any of the four major South Indian languages. Which language was it made in?",
           "answer": "Marathi"
+        }
+      ]
+    },
+    {
+      "name": "🧩 What’s the Connection?",
+      "clues": [
+        {
+          "question": "•  Pikachu\n•  Gotta Catch ’Em All\n•  30th anniversary",
+          "answer": "Pokémon — the franchise celebrated its 30th anniversary in February 2026"
+        },
+        {
+          "question": "•  Iceland and Spain\n•  12 August\n•  Darkness in the middle of the day",
+          "answer": "The total solar eclipse of 2026"
+        },
+        {
+          "question": "•  Madison Square Garden\n•  Grammy Awards\n•  Super Bowl",
+          "answer": "Taylor Swift and Travis Kelce — the couple got married in July 2026"
+        },
+        {
+          "question": "•  April Fool’s Day\n•  A garage in California\n•  Paul McCartney performing at a 50th anniversary celebration",
+          "answer": "Apple — the technology giant celebrated its 50th anniversary on 1 April 2026"
+        },
+        {
+          "question": "•  Tesla\n•  Starship\n•  World’s first trillionaire",
+          "answer": "Elon Musk — he reached the trillion-dollar milestone following SpaceX’s stock market debut in June 2026"
         }
       ]
     }

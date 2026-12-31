@@ -129,6 +129,26 @@ test("data/game.json is valid and all its images exist", () => {
   }
 });
 
+test("the final board has 5 categories x 5 questions worth 15,000 points with no per-clue overrides", () => {
+  const game = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game.json"), "utf8"));
+  assert.deepStrictEqual(game.values, [200, 400, 600, 800, 1000]);
+  assert.strictEqual(game.categories.length, 5);
+  assert.deepStrictEqual(game.categories.map((c) => c.name), [
+    "🇮🇳 The Great Indian Rewind", "🇸🇪 Fika & Facts", "🏆 The Sporting Scoop",
+    "🎬 Popcorn & Plot Twists", "🧩 What’s the Connection?",
+  ]);
+  let total = 0;
+  for (const cat of game.categories) {
+    assert.strictEqual(cat.clues.length, 5, cat.name);
+    cat.clues.forEach((clue, i) => {
+      assert(!("value" in clue), `${cat.name} #${i + 1} overrides its value`);
+      assert(clue.answer && clue.answer.trim(), `${cat.name} #${i + 1} has no answer`);
+      total += game.values[i];
+    });
+  }
+  assert.strictEqual(total, 15000);
+});
+
 test("data/people.json lists exactly our 8 friends and 2 teams", () => {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, "data/people.json"), "utf8"));
   assert.deepStrictEqual(p.people.map((x) => x.name), FRIENDS);
@@ -328,6 +348,29 @@ test("Space also reveals a timed challenge", () =>
     app.key(" ");
     assert.strictEqual(app.visible("clue-question"), true);
   }));
+
+test("multi-line clues (What's the Connection?) keep their line breaks", () =>
+  withApp({game: "real"}, (app) => {
+    app.startGame();
+    app.click(app.tiles()[4]); // last category, 200 points
+    assert.strictEqual(app.$("clue-category").textContent, "🧩 What’s the Connection?");
+    assert.deepStrictEqual(app.$("clue-question").textContent.split("\n"), ["•  Pikachu", "•  Gotta Catch ’Em All", "•  30th anniversary"]);
+    app.click("btn-reveal");
+    assert(app.$("clue-answer").textContent.startsWith("Pokémon"));
+  }));
+
+test("very long questions get the smaller is-long style; short ones do not", () => {
+  const game = clone(GAME);
+  game.categories[0].clues[0].question = "x".repeat(200);
+  return withApp({game}, (app) => {
+    app.startGame();
+    app.click(app.tile("A1"));
+    assert(app.$("clue-question").classList.contains("is-long"));
+    app.click("btn-close-clue");
+    app.click(app.tile("B1"));
+    assert(!app.$("clue-question").classList.contains("is-long"));
+  });
+});
 
 // ---------- wager (FAAHC'd) tiles ----------
 async function openWager(app, team) {

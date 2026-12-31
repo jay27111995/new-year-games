@@ -679,6 +679,7 @@ body {
 
 .clue-question {
   max-width: 28ch;
+  white-space: pre-line;
   color: var(--ink);
   background: var(--paper);
   border: 6px solid var(--ink);
@@ -686,6 +687,11 @@ body {
   padding: 3vh 3.5vw;
   box-shadow: 10px 10px 0 var(--red);
   font-weight: 800;
+}
+
+.clue-question.is-long {
+  max-width: 34ch;
+  font-size: clamp(1.6rem, 4.6vh, 3.5rem);
 }
 
 .clue-answer {
