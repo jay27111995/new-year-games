@@ -173,6 +173,31 @@
           "answer": "121"
         }
       ]
+    },
+    {
+      "name": "🌍 World events 2021-2026",
+      "clues": [
+        {
+          "question": "Which country won the 2022 FIFA World Cup in Qatar?",
+          "answer": "Argentina"
+        },
+        {
+          "question": "Which chatbot did OpenAI launch in November 2022?",
+          "answer": "ChatGPT"
+        },
+        {
+          "question": "Which country became NATO’s 32nd member in March 2024?",
+          "answer": "Sweden"
+        },
+        {
+          "question": "In August 2023, Chandrayaan-3 made India the first country to land near which part of the Moon?",
+          "answer": "The south pole region"
+        },
+        {
+          "question": "Which team won its first IPL title in 2025?",
+          "answer": "Royal Challengers Bengaluru"
+        }
+      ]
     }
   ]
 }
