@@ -58,8 +58,6 @@ Rules the board enforces:
 - Optional `image` (one file) or `images` (several) — paths like `Pictures/AI1.png`.
 - Optional `imageLabels` (e.g. `["Left", "Right"]`) sit under the picture.
 - Optional per-clue `value` overrides the column’s default from `values`.
-- `wagerCount` (default 3) is how many hidden wager tiles are placed each new board.
-- Set `"wager": true` on a clue to pin that tile as a wager
 
 The bundled file is sample trivia so the template is playable. Replace it with your own questions when you are ready.
 
@@ -68,14 +66,13 @@ The bundled file is sample trivia so the template is playable. Replace it with y
 | Control | What it does |
 | --- | --- |
 | Click a point tile | Opens that clue and marks the tile used |
-| Hidden **wager tile** tiles | Three random wager tiles. A hit pays wager + the tile; a miss loses only the wager |
 | **Show answer** or `Space` | Reveals or hides the response |
 | Green / red award buttons | Add or subtract that clue’s value. A correct award returns to the board |
 | **−100 / +100** on the scoreboard | Fine-tune a score |
 | **Mark unused** | Puts the tile back on the board |
 | **Host** or `H` | Rename teams, reset tiles or scores, start over |
 | **End game** | Show the final scores for each team, then crown the winner |
-| `Esc` | Close clue, wager tile, end-game, or host panel |
+| `Esc` | Close clue, end-game, or host panel |
 | `F` | Fullscreen |
 
 Used tiles stay dark. Hover a used tile if you need to reopen it.
@@ -113,4 +110,4 @@ From the repo root (`new-year-games`), after `npm install`:
 ```bash
 npm run test:amby   # needs Node 14 or newer
 ```
-These load the real page in jsdom and cover setup, clue scoring, wager tiles, host controls, save and resume, and the final screen.
+These load the real page in jsdom and cover setup, clue scoring, host controls, save and resume, and the final screen.

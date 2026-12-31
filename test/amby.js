@@ -10,17 +10,16 @@ const STATE_KEY = "faahc-state-v3";
 const FRIENDS = ["Adi", "Harsh", "Gowtham", "Vimala", "Kishore", "Vasanth", "Vignesh", "Sneha"];
 
 // Small board with known positions. Tile order in the grid is row by row:
-// A1 B1 / A2 B2 / A3 B3. A3 is pinned as the only wager tile, B2 is a timed clue.
+// A1 B1 / A2 B2 / A3 B3. B2 is a timed clue.
 const GAME = {
   title: "Test",
   subtitle: "Test board",
   values: [200, 400, 600],
-  wagerCount: 1,
   categories: [
     {name: "Alpha", clues: [
       {question: "A1?", answer: "a1"},
       {question: "A2?", answer: "a2"},
-      {question: "A3?", answer: "a3", wager: true},
+      {question: "A3?", answer: "a3"},
     ]},
     {name: "Beta", clues: [
       {question: "B1?", answer: "b1"},
@@ -157,17 +156,12 @@ test("data/people.json lists exactly our 8 friends and 2 teams", () => {
   assert(p.people.every((x) => !("mission" in x)));
 });
 
-test("the real board renders every tile and places 3 wager tiles worth 600+", () =>
+test("the real board renders a header per category and every tile", () =>
   withApp({game: "real"}, (app) => {
     app.startGame();
     const game = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game.json"), "utf8"));
-    const cells = game.categories.length * game.values.length;
-    assert.strictEqual(app.tiles().length, cells);
+    assert.strictEqual(app.tiles().length, game.categories.length * game.values.length);
     assert.strictEqual(app.doc.querySelectorAll("#board-grid .category").length, game.categories.length);
-    app.host();
-    const wagers = [...app.doc.querySelectorAll("#host-wagers li")].map((li) => li.textContent);
-    assert.strictEqual(wagers.length, 3);
-    for (const w of wagers) assert(Number(w.split("·")[1]) >= 600, `${w} is below 600`);
   }));
 
 // ---------- setup ----------
@@ -385,105 +379,46 @@ test("very long questions get the smaller is-long style; short ones do not", () 
   });
 });
 
-// ---------- wager (FAAHC'd) tiles ----------
-async function openWager(app, team) {
-  app.click(app.tile("A3"));
-  assert(app.visible("overlay-faahcd"), "wager tile should open the wager screen");
-  app.click("btn-faahcd-go");
-  [...app.doc.querySelectorAll("#faahcd-teams .faahcd-team")][team].click();
-}
-
-test("the pinned tile is the wager tile and the host panel lists it", () =>
-  withApp({}, (app) => {
+// ---------- no wager feature ----------
+test("there is no wager UI: no wager screen, badge or host list, and no wager wording", () =>
+  withApp({game: "real"}, (app) => {
+    for (const id of ["overlay-faahcd", "clue-faahcd-badge", "host-wagers", "faahcd-form", "btn-wager-all"]) {
+      assert.strictEqual(app.$(id), null, `${id} should be gone`);
+    }
     app.startGame();
-    app.host();
-    assert.deepStrictEqual([...app.doc.querySelectorAll("#host-wagers li")].map((l) => l.textContent), ["Alpha · 600"]);
+    assert(!/wager/i.test(app.doc.body.textContent), "page still mentions wagers");
   }));
 
-test("wagers are capped at the team's score; a team with 0 points can wager 0", () =>
-  withApp({}, async (app) => {
+test("every tile on the real board opens as a normal clue worth its face value", () =>
+  withApp({game: "real"}, (app) => {
     app.startGame();
-    await openWager(app, 0);
-    assert.strictEqual(app.$("faahcd-amount").max, "0");
-    assert.strictEqual(app.$("faahcd-amount").value, "0");
+    const values = [200, 400, 600, 800, 1000];
+    const cols = 6;
+    app.tiles().forEach((_, i) => {
+      app.click(app.tiles()[i]);
+      assert(app.visible("overlay-clue"), `tile ${i} did not open a clue`);
+      assert.strictEqual(app.$("clue-value").textContent, String(values[Math.floor(i / cols)]));
+      assert.strictEqual(app.doc.querySelectorAll("#clue-scoring .award").length, 2, "both teams are scored");
+      app.click("btn-close-clue");
+    });
+    assert(app.tiles().every((t) => t.classList.contains("is-used")));
   }));
 
-test("Face value and All in presets respect the cap", () =>
-  withApp({}, async (app) => {
-    app.startGame();
-    for (let i = 0; i < 4; i++) app.bump(0, 1); // Red has 400
-    await openWager(app, 0);
-    assert.strictEqual(app.$("faahcd-amount").value, "400"); // min(face 600, cap 400)
-    app.$("faahcd-amount").value = "50";
-    app.click("btn-wager-face");
-    assert.strictEqual(app.$("faahcd-amount").value, "400");
-    app.click("btn-wager-all");
-    assert.strictEqual(app.$("faahcd-amount").value, "400");
-  }));
-
-test("a winning wager pays wager + tile value to the wagering team and closes the clue", () =>
-  withApp({}, async (app) => {
-    app.startGame();
-    for (let i = 0; i < 4; i++) app.bump(0, 1);
-    await openWager(app, 0);
-    app.$("faahcd-amount").value = "150";
-    app.submitWager();
+test("an old save that contains wager data still loads", async () => {
+  const store = {};
+  store[STATE_KEY] = JSON.stringify({
+    v: 2,
+    teams: [{id: "red", name: "Red", score: 100, contestants: [{id: "adi"}]}, {id: "yellow", name: "Yellow", score: 0, contestants: [{id: "harsh"}]}],
+    used: {},
+    wagerKeys: ["0-2", "1-3"],
+  });
+  await withApp({store, game: "real"}, (app) => {
+    app.click("btn-resume");
+    assert.deepStrictEqual(app.scores(), ["100", "0"]);
+    app.click(app.tiles()[10]); // a 600+ tile that used to be a possible wager tile
     assert(app.visible("overlay-clue"));
-    assert.strictEqual(app.$("clue-value").textContent, "150 + 600");
-    assert(app.visible("clue-faahcd-badge"));
-    assert.strictEqual(app.doc.querySelectorAll("#clue-scoring .award").length, 1, "only the wagering team is scored");
-    assert.strictEqual(app.plus(0).textContent, "+750");
-    assert.strictEqual(app.minus(0).textContent, "−150");
-    app.click(app.plus(0));
-    assert.deepStrictEqual(app.scores(), ["1150", "0"]);
-    assert.strictEqual(app.visible("overlay-clue"), false);
-  }));
-
-test("a losing wager costs only the wager and closes the clue", () =>
-  withApp({}, async (app) => {
-    app.startGame();
-    for (let i = 0; i < 4; i++) app.bump(1, 1);
-    await openWager(app, 1);
-    app.$("faahcd-amount").value = "150";
-    app.submitWager();
-    app.click(app.minus(0));
-    assert.deepStrictEqual(app.scores(), ["0", "250"]);
-    assert.strictEqual(app.visible("overlay-clue"), false);
-  }));
-
-test("a wager typed above the cap is clamped when locked", () =>
-  withApp({}, async (app) => {
-    app.startGame();
-    for (let i = 0; i < 4; i++) app.bump(0, 1);
-    await openWager(app, 0);
-    app.$("faahcd-amount").value = "9999";
-    app.submitWager();
-    assert.strictEqual(app.$("clue-value").textContent, "400 + 600");
-  }));
-
-test("cancelling the wager screen leaves the tile unused and scores unchanged", () =>
-  withApp({}, (app) => {
-    app.startGame();
-    app.click(app.tile("A3"));
-    app.click("btn-faahcd-cancel");
-    assert.strictEqual(app.visible("overlay-faahcd"), false);
-    assert(!app.tile("A3").classList.contains("is-used"));
-    assert.deepStrictEqual(app.scores(), ["0", "0"]);
-  }));
-
-test("once played, the wager tile opens as a normal clue", () =>
-  withApp({}, (app) => {
-    app.startGame();
-    app.click(app.tile("A3"));
-    app.click("btn-faahcd-go");
-    app.doc.querySelectorAll("#faahcd-teams .faahcd-team")[0].click();
-    app.submitWager();
-    app.click("btn-close-clue");
-    app.click(app.tile("A3"));
-    assert.strictEqual(app.visible("overlay-faahcd"), false);
-    assert.strictEqual(app.visible("overlay-clue"), true);
-    assert.strictEqual(app.visible("clue-faahcd-badge"), false);
-  }));
+  });
+});
 
 // ---------- host controls ----------
 test("H opens the host panel and Escape closes it", () =>

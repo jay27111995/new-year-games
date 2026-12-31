@@ -40,19 +40,6 @@
     btnResetScores: document.getElementById("btn-reset-scores"),
     btnNewGame: document.getElementById("btn-new-game"),
     hostTeams: document.getElementById("host-teams"),
-    hostWagers: document.getElementById("host-wagers"),
-    overlayFaahcd: document.getElementById("overlay-faahcd"),
-    faahcdTitle: document.getElementById("faahcd-title"),
-    faahcdCopy: document.getElementById("faahcd-copy"),
-    faahcdTeams: document.getElementById("faahcd-teams"),
-    faahcdForm: document.getElementById("faahcd-form"),
-    faahcdAmount: document.getElementById("faahcd-amount"),
-    faahcdRange: document.getElementById("faahcd-range"),
-    btnFaahcdGo: document.getElementById("btn-faahcd-go"),
-    btnFaahcdCancel: document.getElementById("btn-faahcd-cancel"),
-    btnWagerFace: document.getElementById("btn-wager-face"),
-    btnWagerAll: document.getElementById("btn-wager-all"),
-    clueFaahcdBadge: document.getElementById("clue-faahcd-badge"),
     overlayEnd: document.getElementById("overlay-end"),
     overlayWinner: document.getElementById("overlay-winner"),
     endTitle: document.getElementById("end-title"),
@@ -73,8 +60,6 @@
     game: null,
     teams: [],
     used: {},
-    wagerKeys: [],
-    faahcd: null,
     active: null,
     timedHold: false,
     revealed: false,
@@ -116,16 +101,6 @@
     return keys;
   }
 
-  function wagerEligibleKeys() {
-    const keys = [];
-    if (!state.game) return keys;
-    state.game.categories.forEach((_, col) => {
-      state.game.values.forEach((__, row) => {
-        if (valueAt(col, row) >= 600) keys.push(tileKey(col, row));
-      });
-    });
-    return keys;
-  }
 
   function shuffle(list) {
     const copy = [...list];
@@ -136,36 +111,9 @@
     return copy;
   }
 
-  function pinnedWagerKeys() {
-    const pinned = [];
-    state.game.categories.forEach((category, col) => {
-      category.clues.forEach((clue, row) => {
-        if (clue.wager) pinned.push(tileKey(col, row));
-      });
-    });
-    return [...new Set(pinned)];
-  }
 
-  function pickWagerTiles(keepExisting = false) {
-    const available = wagerEligibleKeys();
-    const count = Math.min(state.game.wagerCount ?? 3, available.length);
-    const pinned = pinnedWagerKeys().filter((key) => available.includes(key));
-    const kept = keepExisting
-      ? state.wagerKeys.filter((key) => available.includes(key) && !pinned.includes(key))
-      : [];
-    const taken = new Set([...pinned, ...kept]);
-    const unused = shuffle(available.filter((key) => !taken.has(key) && !state.used[key]));
-    const usedRest = shuffle(available.filter((key) => !taken.has(key) && state.used[key]));
-    state.wagerKeys = [...pinned, ...kept, ...unused, ...usedRest].slice(0, count);
-  }
 
-  function isWagerTile(col, row) {
-    return state.wagerKeys.includes(tileKey(col, row));
-  }
 
-  function wagerCap(team) {
-    return Math.max(0, Number(team?.score) || 0);
-  }
 
   function setHidden(el, hidden) {
     el.classList.toggle("hidden", hidden);
@@ -209,9 +157,6 @@
       subtitle: data.subtitle || "New Year Games",
       values,
       categories: data.categories,
-      wagerCount: Number.isFinite(Number(data.wagerCount))
-        ? Math.max(0, Math.floor(Number(data.wagerCount)))
-        : 3,
     };
   }
 
@@ -222,7 +167,6 @@
         v: 2,
         teams: state.teams,
         used: state.used,
-        wagerKeys: state.wagerKeys,
         view: state.view === "clue" ? "board" : state.view,
       })
     );
@@ -240,7 +184,6 @@
       const saved = raw ? JSON.parse(raw) : null;
       hydrateTeams(saved?.teams);
       state.used = saved?.used && typeof saved.used === "object" ? saved.used : {};
-      state.wagerKeys = Array.isArray(saved?.wagerKeys) ? saved.wagerKeys.filter((key) => typeof key === "string") : [];
       state.hasSave =
         Object.keys(state.used).length > 0 ||
         state.teams.some((team) => team.score !== 0 || (team.contestants || []).length > 0);
@@ -484,8 +427,6 @@
     for (const key of Object.keys(state.used)) {
       if (!valid.has(key)) delete state.used[key];
     }
-    const eligible = new Set(wagerEligibleKeys());
-    state.wagerKeys = state.wagerKeys.filter((key) => valid.has(key) && eligible.has(key));
   }
 
   function setGame(game) {
@@ -552,7 +493,6 @@
     renderScoreboard();
     renderClueScoring();
     renderHostTeams();
-    renderHostWagers();
     if (!els.overlayEnd.hidden) renderEndGame();
   }
 
@@ -664,8 +604,7 @@
         button.textContent = money(valueAt(col, row));
         button.setAttribute("aria-label", `${categories[col].name} for ${money(valueAt(col, row))}`);
         button.addEventListener("click", () => {
-          if (isWagerTile(col, row) && !used) openFaahcd(col, row);
-          else openClue(col, row);
+          openClue(col, row);
         });
         els.grid.append(button);
       });
@@ -677,26 +616,8 @@
   function renderBoardChrome() {
     renderScoreboard();
     renderHostTeams();
-    renderHostWagers();
   }
 
-  function renderHostWagers() {
-    if (!els.hostWagers) return;
-    els.hostWagers.replaceChildren();
-    if (!state.wagerKeys.length) {
-      els.hostWagers.textContent = "Start a championship to place them.";
-      return;
-    }
-    const list = document.createElement("ul");
-    for (const key of state.wagerKeys) {
-      const [col, row] = key.split("-").map(Number);
-      const item = document.createElement("li");
-      const category = state.game?.categories[col]?.name ?? "Unknown";
-      item.textContent = `${category} · ${money(valueAt(col, row))}`;
-      list.append(item);
-    }
-    els.hostWagers.append(list);
-  }
 
   function renderScoreboard() {
     els.scoreboard.style.setProperty("--teams", String(Math.max(state.teams.length, 1)));
@@ -749,8 +670,8 @@
     }
   }
 
-  function openClue(col, row, extras = {}) {
-    state.active = { col, row, ...extras };
+  function openClue(col, row) {
+    state.active = { col, row };
     state.revealed = false;
     state.used[tileKey(col, row)] = true;
     persist();
@@ -758,11 +679,8 @@
     const category = state.game.categories[col];
     const clue = clueAt(col, row);
     const face = valueAt(col, row);
-    const value = extras.isWager ? extras.wager : face;
     els.clueCategory.textContent = category.name;
-    els.clueValue.textContent = extras.isWager
-      ? `${money(extras.wager)} + ${money(face)}`
-      : money(value);
+    els.clueValue.textContent = money(face);
     els.clueQuestion.textContent = String(clue.question || "").trim();
     els.clueQuestion.classList.toggle("is-long", els.clueQuestion.textContent.length > 160);
     els.clueQuestion.classList.remove("is-dim");
@@ -770,7 +688,6 @@
     els.clueAnswer.classList.add("hidden");
     els.clueAnswer.hidden = true;
     els.btnReveal.textContent = "Show answer";
-    setHidden(els.clueFaahcdBadge, !extras.isWager);
     renderClueScoring();
     state.timedHold = Boolean(clue.timed);
     if (state.timedHold) {
@@ -857,84 +774,12 @@
     setHidden(els.clueMedia, false);
   }
 
-  function openFaahcd(col, row) {
-    state.faahcd = { col, row, teamId: null };
-    els.faahcdCopy.textContent = "Wager extra points. A hit pays wager + the tile; a miss loses only the wager.";
-    setHidden(els.btnFaahcdGo, false);
-    setHidden(els.faahcdTeams, true);
-    setHidden(els.faahcdForm, true);
-    renderFaahcdTeams();
-    els.faahcdTitle.style.animation = "none";
-    void els.faahcdTitle.offsetWidth;
-    els.faahcdTitle.style.animation = "";
-    setOverlay(els.overlayFaahcd, true);
-  }
 
-  function showFaahcdTeams() {
-    if (!state.faahcd) return;
-    setHidden(els.btnFaahcdGo, true);
-    setHidden(els.faahcdTeams, false);
-    els.faahcdCopy.textContent = "Who picked this tile?";
-  }
 
-  function renderFaahcdTeams() {
-    els.faahcdTeams.replaceChildren();
-    for (const team of state.teams) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = `faahcd-team${state.faahcd?.teamId === team.id ? " is-picked" : ""}`;
-      button.style.borderTop = `10px solid ${team.color}`;
-      const name = document.createElement("span");
-      name.textContent = team.name;
-      const score = document.createElement("small");
-      score.textContent = money(team.score);
-      button.append(name, score);
-      button.addEventListener("click", () => pickFaahcdTeam(team.id));
-      els.faahcdTeams.append(button);
-    }
-  }
 
-  function pickFaahcdTeam(id) {
-    if (!state.faahcd) return;
-    state.faahcd.teamId = id;
-    renderFaahcdTeams();
-    const team = state.teams.find((item) => item.id === id);
-    const face = valueAt(state.faahcd.col, state.faahcd.row);
-    const max = wagerCap(team);
-    els.faahcdAmount.min = "0";
-    els.faahcdAmount.max = String(max);
-    els.faahcdAmount.value = String(Math.min(face, max));
-    els.faahcdRange.textContent = `${team.name} can wager 0–${money(max)} (points they have). Tile is ${money(face)}.`;
-    els.faahcdCopy.textContent = `${team.name}, how many points?`;
-    setHidden(els.faahcdForm, false);
-    els.faahcdAmount.focus();
-    els.faahcdAmount.select();
-  }
 
-  function setFaahcdAmount(amount) {
-    if (!state.faahcd?.teamId) return;
-    const team = state.teams.find((item) => item.id === state.faahcd.teamId);
-    const max = wagerCap(team);
-    const next = Math.min(max, Math.max(0, Math.round(Number(amount) || 0)));
-    els.faahcdAmount.value = String(next);
-  }
 
-  function lockFaahcdWager(event) {
-    event.preventDefault();
-    if (!state.faahcd?.teamId) return;
-    const { col, row, teamId } = state.faahcd;
-    const team = state.teams.find((item) => item.id === teamId);
-    const face = valueAt(col, row);
-    const max = wagerCap(team);
-    const wager = Math.min(max, Math.max(0, Math.round(Number(els.faahcdAmount.value) || 0)));
-    closeFaahcd();
-    openClue(col, row, { isWager: true, wager, face, wagerTeamId: teamId });
-  }
 
-  function closeFaahcd() {
-    setOverlay(els.overlayFaahcd, false);
-    state.faahcd = null;
-  }
 
   function toggleAnswer() {
     if (!state.active) return;
@@ -951,7 +796,6 @@
 
   function closeClue() {
     setOverlay(els.overlayClue, false);
-    setHidden(els.clueFaahcdBadge, true);
     els.clueMedia.replaceChildren();
     setHidden(els.clueMedia, true);
     els.overlayClue.classList.remove("has-media");
@@ -979,37 +823,29 @@
   function renderClueScoring() {
     els.clueScoring.replaceChildren();
     if (!state.active) return;
-    const wagering = Boolean(state.active.isWager);
     const face = valueAt(state.active.col, state.active.row);
-    const wager = Number(state.active.wager) || 0;
-    const correct = wagering ? wager + face : face;
-    const wrong = wagering ? wager : face;
-    const teams = wagering
-      ? state.teams.filter((team) => team.id === state.active.wagerTeamId)
-      : state.teams;
-    for (const team of teams) {
+    for (const team of state.teams) {
       const wrap = document.createElement("div");
       wrap.className = "award";
       wrap.style.borderTop = `3px solid ${team.color}`;
       const label = document.createElement("span");
-      label.textContent = wagering ? `${team.name} · tile ${money(face)}` : team.name;
+      label.textContent = team.name;
       const row = document.createElement("div");
       row.className = "award-row";
       const plus = document.createElement("button");
       plus.className = "btn-plus";
       plus.type = "button";
-      plus.textContent = `+${money(correct)}`;
+      plus.textContent = `+${money(face)}`;
       plus.addEventListener("click", () => {
-        adjustScore(team.id, correct);
+        adjustScore(team.id, face);
         closeClue();
       });
       const minus = document.createElement("button");
       minus.className = "btn-minus";
       minus.type = "button";
-      minus.textContent = `−${money(wrong)}`;
+      minus.textContent = `−${money(face)}`;
       minus.addEventListener("click", () => {
-        adjustScore(team.id, -wrong);
-        if (wagering) closeClue();
+        adjustScore(team.id, -face);
       });
       row.append(plus, minus);
       wrap.append(label, row);
@@ -1023,9 +859,6 @@
     if (!resume) {
       state.used = {};
       for (const team of state.teams) team.score = 0;
-      pickWagerTiles();
-    } else {
-      pickWagerTiles(true);
     }
     persist();
     showView("board");
@@ -1034,7 +867,6 @@
 
   function resetAssignments() {
     state.used = {};
-    state.wagerKeys = [];
     state.selectedPersonId = null;
     hydrateTeams([]);
     persist();
@@ -1046,7 +878,6 @@
     setOverlay(els.overlayHost, false);
     setOverlay(els.overlayClue, false);
     setOverlay(els.overlayWinner, false);
-    closeFaahcd();
     closeEndGame();
     showView("setup");
     renderSetup();
@@ -1067,10 +898,6 @@
         setOverlay(els.overlayWinner, false);
         return;
       }
-      if (!els.overlayFaahcd.hidden) {
-        closeFaahcd();
-        return;
-      }
       if (!els.overlayClue.hidden) {
         closeClue();
         return;
@@ -1087,11 +914,6 @@
     }
     if (typing) return;
     if (!els.overlayEnd.hidden || !els.overlayWinner.hidden) return;
-    if (event.key === " " && !els.overlayFaahcd.hidden) {
-      event.preventDefault();
-      if (!els.btnFaahcdGo.hidden) showFaahcdTeams();
-      return;
-    }
     if (event.key === " " && !els.overlayClue.hidden) {
       event.preventDefault();
       if (state.timedHold) startTimedChallenge();
@@ -1165,18 +987,6 @@
   els.btnReveal.addEventListener("click", toggleAnswer);
   els.btnCloseClue.addEventListener("click", closeClue);
   els.btnRestoreTile.addEventListener("click", restoreActiveTile);
-  els.btnFaahcdGo.addEventListener("click", showFaahcdTeams);
-  els.btnFaahcdCancel.addEventListener("click", closeFaahcd);
-  els.faahcdForm.addEventListener("submit", lockFaahcdWager);
-  els.btnWagerFace.addEventListener("click", () => {
-    if (!state.faahcd) return;
-    setFaahcdAmount(valueAt(state.faahcd.col, state.faahcd.row));
-  });
-  els.btnWagerAll.addEventListener("click", () => {
-    if (!state.faahcd?.teamId) return;
-    const team = state.teams.find((item) => item.id === state.faahcd.teamId);
-    setFaahcdAmount(wagerCap(team));
-  });
   els.btnFullscreen.addEventListener("click", toggleFullscreen);
   els.btnHost.addEventListener("click", () => setOverlay(els.overlayHost, true));
   els.btnCloseHost.addEventListener("click", () => setOverlay(els.overlayHost, false));
