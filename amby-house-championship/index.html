@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>F.A.A.H.C — Fourth Annual Amby House Championship</title>
-    <meta name="description" content="Local Jeopardy-style board for the Fourth Annual Amby House Championship." />
+    <title>Jay Ash Quiz Championship</title>
+    <meta name="description" content="Local Jeopardy-style quiz board: Jay Ash Quiz Championship." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23111111'/><rect x='6' y='6' width='52' height='52' rx='8' fill='%23ffe14a' stroke='%23e10600' stroke-width='4'/><text x='32' y='46' text-anchor='middle' font-size='32' font-family='Impact' fill='%23e10600'>F</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,15 +18,15 @@
     <div class="vignette" aria-hidden="true"></div>
     <div id="app">
       <section id="view-boot" class="view view-boot" data-view="boot">
-        <p class="boot-kicker">F.A.A.H.C</p>
+        <p class="boot-kicker">Jay Ash Quiz Championship</p>
         <h1 class="boot-title">Loading the board…</h1>
         <p id="boot-status" class="boot-status">Fetching game data</p>
       </section>
 
       <section id="view-setup" class="view view-setup hidden" data-view="setup" hidden>
         <div class="setup-frame">
-          <h1 class="display-title">F.A.A.H.C</h1>
-          <p class="display-sub" id="setup-subtitle">Fourth Annual Amby House Championship</p>
+          <h1 class="display-title">Jay Ash Quiz Championship</h1>
+          <p class="display-sub" id="setup-subtitle">New Year Games</p>
           <div class="gold-rule"></div>
           <p class="setup-lead" id="setup-lead"></p>
           <p id="draft-status" class="draft-status">8 unassigned</p>
@@ -52,8 +52,8 @@
       <section id="view-board" class="view view-board hidden" data-view="board" hidden>
         <header class="board-header">
           <div class="board-brand">
-            <p class="board-kicker">Fourth Annual Amby House Championship</p>
-            <h1 class="board-title">F.A.A.H.C</h1>
+            <p class="board-kicker">New Year Games</p>
+            <h1 class="board-title">Jay Ash Quiz Championship</h1>
           </div>
           <div class="board-controls">
             <button type="button" id="btn-end-game" class="icon-btn" title="End championship">End game</button>
@@ -70,7 +70,7 @@
       <div class="clue-shell">
         <header class="clue-top">
           <p id="clue-category" class="clue-category"></p>
-          <p id="clue-faahcd-badge" class="clue-faahcd-badge hidden" hidden>FAAHC'd</p>
+          <p id="clue-faahcd-badge" class="clue-faahcd-badge hidden" hidden>Wager</p>
           <p id="clue-value" class="clue-value"></p>
         </header>
         <div class="clue-body">
@@ -97,8 +97,8 @@
         <div class="faahcd-burst" aria-hidden="true"></div>
         <p class="faahcd-kicker">Wager tile</p>
         <h2 id="faahcd-title" class="faahcd-title">
-          <span class="faahcd-you">You are</span>
-          <span class="faahcd-name">FAAHC'd</span>
+          <span class="faahcd-you">It’s a</span>
+          <span class="faahcd-name">Wager tile</span>
         </h2>
         <p id="faahcd-copy" class="faahcd-copy">Wager extra points. A hit pays wager + the tile; a miss loses only the wager.</p>
 
@@ -127,9 +127,9 @@
           <h2>Host controls</h2>
           <button type="button" id="btn-close-host" class="icon-btn">Close</button>
         </header>
-        <p class="host-copy">Scores, used tiles, FAAHC'd locations, and teams are saved in this browser. After the board, use End game to see the final scores.</p>
+        <p class="host-copy">Scores, used tiles, wager tile locations, and teams are saved in this browser. After the board, use End game to see the final scores.</p>
         <div class="host-block">
-          <h3>FAAHC'd tiles</h3>
+          <h3>Wager tiles</h3>
           <div id="host-wagers" class="host-wagers">Start a championship to place them.</div>
         </div>
         <div class="host-block">
@@ -175,7 +175,7 @@
       <div class="winner-panel">
         <div class="faahcd-burst" aria-hidden="true"></div>
         <p class="winner-kicker">Champion</p>
-        <h2 class="winner-title">You’re FAAHC’ing Amazing!</h2>
+        <h2 class="winner-title">You’re the Champions!</h2>
         <p id="winner-team" class="winner-team"></p>
         <p id="winner-roster" class="winner-roster"></p>
         <p id="winner-score" class="winner-score"></p>

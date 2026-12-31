@@ -1,6 +1,6 @@
-# F.A.A.H.C
+# Jay Ash Quiz Championship
 
-**Fourth Annual Amby House Championship** — a local, full-screen Jeopardy-style board. No backend. Open it on a laptop, fling it to a TV, and host from the same browser.
+**Jay Ash Quiz Championship** — a local, full-screen Jeopardy-style board. No backend. Open it on a laptop, fling it to a TV, and host from the same browser.
 
 ## Quick start
 
@@ -36,8 +36,8 @@ If you must open the files directly (`file://`), use **Load JSON** on the title 
 
 ```json
 {
-  "title": "F.A.A.H.C",
-  "subtitle": "Fourth Annual Amby House Championship",
+  "title": "Jay Ash Quiz Championship",
+  "subtitle": "New Year Games",
   "values": [200, 400, 600, 800, 1000],
   "categories": [
     {
@@ -58,24 +58,24 @@ Rules the board enforces:
 - Optional `image` (one file) or `images` (several) — paths like `Pictures/AI1.png`.
 - Optional `imageLabels` (e.g. `["Left", "Right"]`) sit under the picture.
 - Optional per-clue `value` overrides the column’s default from `values`.
-- `wagerCount` (default 3) is how many hidden FAAHCd! tiles are placed each new board.
-- Set `"wager": true` on a clue to pin that tile as a FAAHCd!
+- `wagerCount` (default 3) is how many hidden wager tiles are placed each new board.
+- Set `"wager": true` on a clue to pin that tile as a wager
 
-The bundled file is sample trivia so the template is playable. Replace it with Amby House questions when you are ready.
+The bundled file is sample trivia so the template is playable. Replace it with your own questions when you are ready.
 
 ## Hosting the room
 
 | Control | What it does |
 | --- | --- |
 | Click a point tile | Opens that clue and marks the tile used |
-| Hidden **FAAHC'd** tiles | Three random wager tiles. A hit pays wager + the tile; a miss loses only the wager |
+| Hidden **wager tile** tiles | Three random wager tiles. A hit pays wager + the tile; a miss loses only the wager |
 | **Show answer** or `Space` | Reveals or hides the response |
 | Green / red award buttons | Add or subtract that clue’s value. A correct award returns to the board |
 | **−100 / +100** on the scoreboard | Fine-tune a score |
 | **Mark unused** | Puts the tile back on the board |
 | **Host** or `H` | Rename teams, reset tiles or scores, start over |
 | **End game** | Show the final scores for each team, then crown the winner |
-| `Esc` | Close clue, FAAHC'd, end-game, or host panel |
+| `Esc` | Close clue, wager tile, end-game, or host panel |
 | `F` | Fullscreen |
 
 Used tiles stay dark. Hover a used tile if you need to reopen it.
@@ -104,7 +104,7 @@ Guests are listed in `data/people.json`:
 2. On the title screen, seat people onto the two teams.
 3. Play the board as usual.
 4. When the night is over, click **End game** to see the final scores for each team.
-5. **Crown winner** pops the highest score with “You’re FAAHC’ing Amazing!”
+5. **Crown winner** pops the highest score with “You’re the Champions!”
 
 Team seating saves in this browser. A new board keeps the same seating and clears scores. **New championship** puts everyone back in Unassigned.
 

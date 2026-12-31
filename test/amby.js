@@ -628,6 +628,21 @@ test("Crown winner handles negative scores", () =>
     assert.strictEqual(app.$("winner-score").textContent, "−100 points");
   }));
 
+test("the page is branded Jay Ash Quiz Championship with no leftover old name", () =>
+  withApp({game: "real"}, (app) => {
+    assert.strictEqual(app.doc.title, "Jay Ash Quiz Championship — New Year Games");
+    assert.strictEqual(app.doc.querySelector(".display-title").textContent, "Jay Ash Quiz Championship");
+    app.startGame();
+    assert.strictEqual(app.doc.querySelector(".board-title").textContent, "Jay Ash Quiz Championship");
+    const everything = app.doc.body.textContent + app.doc.title;
+    assert(!/faahc|f\.a\.a\.h\.c|amby/i.test(everything), "old name still visible");
+  }));
+
+test("the real game.json carries the new title", () => {
+  const game = JSON.parse(fs.readFileSync(path.join(ROOT, "data/game.json"), "utf8"));
+  assert.strictEqual(game.title, "Jay Ash Quiz Championship");
+});
+
 test("the end screen has no mission wording anywhere on the page", () =>
   withApp({}, (app) => {
     app.startGame();

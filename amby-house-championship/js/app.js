@@ -205,8 +205,8 @@
       }
     }
     return {
-      title: data.title || "F.A.A.H.C",
-      subtitle: data.subtitle || "Fourth Annual Amby House Championship",
+      title: data.title || "Jay Ash Quiz Championship",
+      subtitle: data.subtitle || "New Year Games",
       values,
       categories: data.categories,
       wagerCount: Number.isFinite(Number(data.wagerCount))
