@@ -5,32 +5,27 @@
   "wagerCount": 3,
   "categories": [
     {
-      "name": "Guess-timate",
+      "name": "🏏 Sports in 2026",
       "clues": [
         {
-          "question": "How many keys are on a standard piano?",
-          "answer": "88",
-          "value": 600
+          "question": "After spending 18 seasons hearing jokes about never winning the IPL, which team won its second consecutive IPL trophy in 2026?",
+          "answer": "Royal Challengers Bengaluru (RCB)"
         },
         {
-          "question": "How many dimples are on a typical golf ball?",
-          "answer": "336",
-          "value": 600
+          "question": "Two football legends, with 13 Ballon d’Or awards between them, announced their retirement from international football in 2026. Name both.",
+          "answer": "Lionel Messi and Cristiano Ronaldo"
         },
         {
-          "question": "Which year was Picasso born?",
-          "answer": "1881",
-          "value": 600
+          "question": "While most teenagers his age were preparing for school exams, Vaibhav Sooryavanshi was busy scoring 776 runs and winning the IPL Orange Cap. How old was he in 2026?",
+          "answer": "15 years old"
         },
         {
-          "question": "How many episodes of Friends are there?",
-          "answer": "236",
-          "value": 600
+          "question": "The 2026 FIFA World Cup was so big that one country wasn’t enough to host it. Which three countries shared the responsibility?",
+          "answer": "USA, Canada and Mexico"
         },
         {
-          "question": "How many miles is the equator (around Earth)?",
-          "answer": "24,901",
-          "value": 600
+          "question": "In 2026, an Indian brother-sister duo made international headlines. The brother defeated Magnus Carlsen twice to win Norway Chess, while his sister won the Women’s Candidates Tournament, earning a shot at the world championship. Can you name both siblings?",
+          "answer": "R Praggnanandhaa and R Vaishali"
         }
       ]
     },
